@@ -21,12 +21,7 @@ public class GameResult implements Result {
 	private final Rating loser;
 
   public java.util.List<Rating> getPlayers() {
-    return new java.util.ArrayList<Rating>() {
-      {
-          add(winner);
-          add(loser);
-      }
-    };
+	  return java.util.List.of(winner, loser); 
   }
 
 	/**
