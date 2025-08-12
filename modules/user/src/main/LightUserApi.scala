@@ -56,7 +56,7 @@ final class LightUserApi(
 
 private object LightUserApi {
 
-  implicit val lightUserBSONReader = new BSONDocumentReader[LightUser] {
+  implicit val lightUserBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.common.LightUser] = new BSONDocumentReader[LightUser] {
 
     def readDocument(doc: BSONDocument) = for {
       id   <- doc.getAsTry[String](F.id)

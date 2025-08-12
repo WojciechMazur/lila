@@ -86,10 +86,10 @@ object Authenticator {
     F.sha512 -> true
   )
 
-  implicit private[user] val HashedPasswordBsonHandler = quickHandler[HashedPassword](
+  implicit private[user] val HashedPasswordBsonHandler: reactivemongo.api.bson.BSONHandler[lila.user.HashedPassword] = quickHandler[HashedPassword](
     { case v: BSONBinary => HashedPassword(v.byteArray) },
     v => BSONBinary(v.bytes, Subtype.GenericBinarySubtype)
   )
 
-  implicit val AuthDataBSONHandler = Macros.handler[AuthData]
+  implicit val AuthDataBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.Authenticator.AuthData] = Macros.handler[AuthData]
 }

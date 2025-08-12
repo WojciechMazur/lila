@@ -24,7 +24,7 @@ object PoolConfig {
   def clockToId(clock: chess.Clock.Config) = Id(clock.show)
 
   import play.api.libs.json._
-  implicit val poolConfigJsonWriter = OWrites[PoolConfig] { p =>
+  implicit val poolConfigJsonWriter: play.api.libs.json.OWrites[lila.pool.PoolConfig] = OWrites[PoolConfig] { p =>
     Json.obj(
       "id"   -> p.id.value,
       "lim"  -> p.clock.limitInMinutes,

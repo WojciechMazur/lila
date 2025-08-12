@@ -17,7 +17,7 @@ final class ModlogApi(repo: ModlogRepo, userRepo: UserRepo, ircApi: IrcApi)(impl
 
   private def coll = repo.coll
 
-  implicit private val ModlogBSONHandler = reactivemongo.api.bson.Macros.handler[Modlog]
+  implicit private val ModlogBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.mod.Modlog] = reactivemongo.api.bson.Macros.handler[Modlog]
 
   private val markActions = List(Modlog.alt, Modlog.booster, Modlog.closeAccount, Modlog.engine, Modlog.troll)
 

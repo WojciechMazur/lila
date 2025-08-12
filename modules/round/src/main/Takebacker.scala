@@ -14,7 +14,7 @@ final private class Takebacker(
     prefApi: PrefApi
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val chatLang = defaultLang
+  implicit private val chatLang: play.api.i18n.Lang = defaultLang
 
   def yes(
       situation: TakebackSituation

@@ -10,7 +10,7 @@ final class JsonView {
   import writers._
 
   case class Categ(name: String, items: List[JsValue])
-  implicit private val categWrites = Json.writes[Categ]
+  implicit private val categWrites: play.api.libs.json.OWrites[JsonView.this.Categ] = Json.writes[Categ]
 
   def ui(families: List[LilaOpeningFamily], openings: List[SimpleOpening], asMod: Boolean)(implicit
       lang: Lang
@@ -160,10 +160,10 @@ final class JsonView {
   }
 
   object chart {
-    implicit private val xAxisWrites = Json.writes[Chart.Xaxis]
-    implicit private val yAxisWrites = Json.writes[Chart.Yaxis]
-    implicit private val SerieWrites = Json.writes[Chart.Serie]
-    implicit private val ChartWrites = Json.writes[Chart]
+    implicit private val xAxisWrites: play.api.libs.json.OWrites[lila.insight.Chart.Xaxis] = Json.writes[Chart.Xaxis]
+    implicit private val yAxisWrites: play.api.libs.json.OWrites[lila.insight.Chart.Yaxis] = Json.writes[Chart.Yaxis]
+    implicit private val SerieWrites: play.api.libs.json.OWrites[lila.insight.Chart.Serie] = Json.writes[Chart.Serie]
+    implicit private val ChartWrites: play.api.libs.json.OWrites[lila.insight.Chart] = Json.writes[Chart]
 
     def apply(c: Chart) = ChartWrites writes c
   }

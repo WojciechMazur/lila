@@ -61,7 +61,7 @@ object PuzzleForm {
     case class Solution(id: Long, win: Boolean)
     case class SolveData(solutions: List[Solution])
 
-    implicit val SolutionReads  = Json.reads[Solution]
-    implicit val SolveDataReads = Json.reads[SolveData]
+    implicit val SolutionReads: play.api.libs.json.Reads[lila.puzzle.PuzzleForm.bc.Solution]  = Json.reads[Solution]
+    implicit val SolveDataReads: play.api.libs.json.Reads[lila.puzzle.PuzzleForm.bc.SolveData] = Json.reads[SolveData]
   }
 }

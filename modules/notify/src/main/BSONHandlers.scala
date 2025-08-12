@@ -11,48 +11,48 @@ import reactivemongo.api.bson._
 
 private object BSONHandlers {
 
-  implicit val NotifiesHandler = stringAnyValHandler[Notifies](_.value, Notifies.apply)
+  implicit val NotifiesHandler: reactivemongo.api.bson.BSONHandler[lila.notify.Notification.Notifies] = stringAnyValHandler[Notifies](_.value, Notifies.apply)
 
-  implicit val MentionByHandler = stringAnyValHandler[MentionedBy](_.value, MentionedBy.apply)
-  implicit val TopicHandler     = stringAnyValHandler[Topic](_.value, Topic.apply)
-  implicit val TopicIdHandler   = stringAnyValHandler[TopicId](_.value, TopicId.apply)
-  implicit val CategoryHandler  = stringAnyValHandler[Category](_.value, Category.apply)
-  implicit val PostIdHandler    = stringAnyValHandler[PostId](_.value, PostId.apply)
+  implicit val MentionByHandler: reactivemongo.api.bson.BSONHandler[lila.notify.MentionedInThread.MentionedBy] = stringAnyValHandler[MentionedBy](_.value, MentionedBy.apply)
+  implicit val TopicHandler: reactivemongo.api.bson.BSONHandler[lila.notify.MentionedInThread.Topic]     = stringAnyValHandler[Topic](_.value, Topic.apply)
+  implicit val TopicIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.MentionedInThread.TopicId]   = stringAnyValHandler[TopicId](_.value, TopicId.apply)
+  implicit val CategoryHandler: reactivemongo.api.bson.BSONHandler[lila.notify.MentionedInThread.Category]  = stringAnyValHandler[Category](_.value, Category.apply)
+  implicit val PostIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.MentionedInThread.PostId]    = stringAnyValHandler[PostId](_.value, PostId.apply)
 
-  implicit val InvitedToStudyByHandler = stringAnyValHandler[InvitedBy](_.value, InvitedBy.apply)
-  implicit val StudyNameHandler        = stringAnyValHandler[StudyName](_.value, StudyName.apply)
-  implicit val StudyIdHandler          = stringAnyValHandler[StudyId](_.value, StudyId.apply)
-  implicit val ReadHandler = booleanAnyValHandler[NotificationRead](_.value, NotificationRead.apply)
+  implicit val InvitedToStudyByHandler: reactivemongo.api.bson.BSONHandler[lila.notify.InvitedToStudy.InvitedBy] = stringAnyValHandler[InvitedBy](_.value, InvitedBy.apply)
+  implicit val StudyNameHandler: reactivemongo.api.bson.BSONHandler[lila.notify.InvitedToStudy.StudyName]        = stringAnyValHandler[StudyName](_.value, StudyName.apply)
+  implicit val StudyIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.InvitedToStudy.StudyId]          = stringAnyValHandler[StudyId](_.value, StudyId.apply)
+  implicit val ReadHandler: reactivemongo.api.bson.BSONHandler[lila.notify.Notification.NotificationRead] = booleanAnyValHandler[NotificationRead](_.value, NotificationRead.apply)
 
   import PrivateMessage._
-  implicit val PMSenderIdHandler     = stringAnyValHandler[Sender](_.value, Sender.apply)
-  implicit val PMTextHandler         = stringAnyValHandler[Text](_.value, Text.apply)
-  implicit val PrivateMessageHandler = Macros.handler[PrivateMessage]
+  implicit val PMSenderIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.PrivateMessage.Sender]     = stringAnyValHandler[Sender](_.value, Sender.apply)
+  implicit val PMTextHandler: reactivemongo.api.bson.BSONHandler[lila.notify.PrivateMessage.Text]         = stringAnyValHandler[Text](_.value, Text.apply)
+  implicit val PrivateMessageHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.PrivateMessage] = Macros.handler[PrivateMessage]
 
-  implicit val TeamIdHandler     = stringAnyValHandler[TeamJoined.Id](_.value, TeamJoined.Id.apply)
-  implicit val TeamNameHandler   = stringAnyValHandler[TeamJoined.Name](_.value, TeamJoined.Name.apply)
-  implicit val TeamJoinedHandler = Macros.handler[TeamJoined]
+  implicit val TeamIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.TeamJoined.Id]     = stringAnyValHandler[TeamJoined.Id](_.value, TeamJoined.Id.apply)
+  implicit val TeamNameHandler: reactivemongo.api.bson.BSONHandler[lila.notify.TeamJoined.Name]   = stringAnyValHandler[TeamJoined.Name](_.value, TeamJoined.Name.apply)
+  implicit val TeamJoinedHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.TeamJoined] = Macros.handler[TeamJoined]
 
-  implicit val GameEndGameIdHandler = stringAnyValHandler[GameEnd.GameId](_.value, GameEnd.GameId.apply)
-  implicit val GameEndOpponentHandler =
+  implicit val GameEndGameIdHandler: reactivemongo.api.bson.BSONHandler[lila.notify.GameEnd.GameId] = stringAnyValHandler[GameEnd.GameId](_.value, GameEnd.GameId.apply)
+  implicit val GameEndOpponentHandler: reactivemongo.api.bson.BSONHandler[lila.notify.GameEnd.OpponentId] =
     stringAnyValHandler[GameEnd.OpponentId](_.value, GameEnd.OpponentId.apply)
-  implicit val GameEndWinHandler = booleanAnyValHandler[GameEnd.Win](_.value, GameEnd.Win.apply)
-  implicit val GameEndHandler    = Macros.handler[GameEnd]
+  implicit val GameEndWinHandler: reactivemongo.api.bson.BSONHandler[lila.notify.GameEnd.Win] = booleanAnyValHandler[GameEnd.Win](_.value, GameEnd.Win.apply)
+  implicit val GameEndHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.GameEnd]    = Macros.handler[GameEnd]
 
-  implicit val TitledTournamentInvitationHandler = Macros.handler[TitledTournamentInvitation]
+  implicit val TitledTournamentInvitationHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.TitledTournamentInvitation] = Macros.handler[TitledTournamentInvitation]
 
-  implicit val PlanStartHandler  = Macros.handler[PlanStart]
-  implicit val PlanExpireHandler = Macros.handler[PlanExpire]
+  implicit val PlanStartHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.PlanStart]  = Macros.handler[PlanStart]
+  implicit val PlanExpireHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.PlanExpire] = Macros.handler[PlanExpire]
 
-  implicit val RatingRefundHandler = Macros.handler[RatingRefund]
-  implicit val CorresAlarmHandler  = Macros.handler[CorresAlarm]
-  implicit val IrwinDoneHandler    = Macros.handler[IrwinDone]
-  implicit val KaladinDoneHandler  = Macros.handler[KaladinDone]
-  implicit val GenericLinkHandler  = Macros.handler[GenericLink]
+  implicit val RatingRefundHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.RatingRefund] = Macros.handler[RatingRefund]
+  implicit val CorresAlarmHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.CorresAlarm]  = Macros.handler[CorresAlarm]
+  implicit val IrwinDoneHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.IrwinDone]    = Macros.handler[IrwinDone]
+  implicit val KaladinDoneHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.KaladinDone]  = Macros.handler[KaladinDone]
+  implicit val GenericLinkHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.GenericLink]  = Macros.handler[GenericLink]
 
-  implicit val ColorBSONHandler = BSONBooleanHandler.as[Color](Color.fromWhite, _.white)
+  implicit val ColorBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Color] = BSONBooleanHandler.as[Color](Color.fromWhite, _.white)
 
-  implicit val NotificationContentHandler = new BSON[NotificationContent] {
+  implicit val NotificationContentHandler: lila.db.BSON[lila.notify.NotificationContent] = new BSON[NotificationContent] {
 
     private def writeNotificationContent(notificationContent: NotificationContent) = {
       notificationContent match {
@@ -122,5 +122,5 @@ private object BSONHandlers {
     def writes(writer: Writer, n: NotificationContent): dsl.Bdoc = writeNotificationContent(n)
   }
 
-  implicit val NotificationBSONHandler = Macros.handler[Notification]
+  implicit val NotificationBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.notify.Notification] = Macros.handler[Notification]
 }

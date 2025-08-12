@@ -20,9 +20,9 @@ final class Cached(
     scheduler: akka.actor.Scheduler
 ) {
 
-  implicit private val LightUserBSONHandler  = Macros.handler[LightUser]
-  implicit private val LightPerfBSONHandler  = Macros.handler[LightPerf]
-  implicit private val LightCountBSONHandler = Macros.handler[LightCount]
+  implicit private val LightUserBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.common.LightUser]  = Macros.handler[LightUser]
+  implicit private val LightPerfBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.User.LightPerf]  = Macros.handler[LightPerf]
+  implicit private val LightCountBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.User.LightCount] = Macros.handler[LightCount]
 
   val top10 = cacheApi.unit[Perfs.Leaderboards] {
     _.refreshAfterWrite(2 minutes)

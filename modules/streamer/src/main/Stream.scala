@@ -43,9 +43,9 @@ object Stream {
       def serviceName = "twitch"
     }
     object Reads {
-      implicit private val twitchStreamReads = Json.reads[TwitchStream]
-      implicit private val paginationReads   = Json.reads[Pagination]
-      implicit val twitchResultReads         = Json.reads[Result]
+      implicit private val twitchStreamReads: play.api.libs.json.Reads[lila.streamer.Stream.Twitch.TwitchStream] = Json.reads[TwitchStream]
+      implicit private val paginationReads: play.api.libs.json.Reads[lila.streamer.Stream.Twitch.Pagination]   = Json.reads[Pagination]
+      implicit val twitchResultReads: play.api.libs.json.Reads[lila.streamer.Stream.Twitch.Result]         = Json.reads[Result]
     }
   }
 
@@ -88,10 +88,10 @@ object Stream {
     }
 
     object Reads {
-      implicit private val youtubeSnippetReads = Json.reads[Snippet]
-      implicit private val youtubeIdReads      = Json.reads[Id]
-      implicit private val youtubeItemReads    = Json.reads[Item]
-      implicit val youtubeResultReads          = Json.reads[Result]
+      implicit private val youtubeSnippetReads: play.api.libs.json.Reads[lila.streamer.Stream.YouTube.Snippet] = Json.reads[Snippet]
+      implicit private val youtubeIdReads: play.api.libs.json.Reads[lila.streamer.Stream.YouTube.Id]      = Json.reads[Id]
+      implicit private val youtubeItemReads: play.api.libs.json.Reads[lila.streamer.Stream.YouTube.Item]    = Json.reads[Item]
+      implicit val youtubeResultReads: play.api.libs.json.Reads[lila.streamer.Stream.YouTube.Result]          = Json.reads[Result]
     }
 
     case class StreamsFetched(list: List[YouTube.Stream], at: DateTime)

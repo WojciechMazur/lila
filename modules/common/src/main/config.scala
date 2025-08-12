@@ -53,18 +53,18 @@ object config {
     def isProd = domain == prodDomain
   }
 
-  implicit val maxLoader          = intLoader(Max)
-  implicit val maxPerPageLoader   = intLoader(MaxPerPage)
-  implicit val maxPerSecondLoader = intLoader(MaxPerSecond)
-  implicit val collNameLoader     = strLoader(CollName)
-  implicit val secretLoader       = strLoader(Secret)
-  implicit val baseUrlLoader      = strLoader(BaseUrl)
-  implicit val emailAddressLoader = strLoader(EmailAddress.apply)
-  implicit val netDomainLoader    = strLoader(NetDomain)
-  implicit val assetDomainLoader  = strLoader(AssetDomain)
-  implicit val assetBaseUrlLoader = strLoader(AssetBaseUrl)
-  implicit val rateLimitLoader    = boolLoader(RateLimit)
-  implicit val netLoader          = AutoConfig.loader[NetConfig]
+  implicit val maxLoader: play.api.ConfigLoader[lila.common.config.Max]          = intLoader(Max)
+  implicit val maxPerPageLoader: play.api.ConfigLoader[lila.common.config.MaxPerPage]   = intLoader(MaxPerPage)
+  implicit val maxPerSecondLoader: play.api.ConfigLoader[lila.common.config.MaxPerSecond] = intLoader(MaxPerSecond)
+  implicit val collNameLoader: play.api.ConfigLoader[lila.common.config.CollName]     = strLoader(CollName)
+  implicit val secretLoader: play.api.ConfigLoader[lila.common.config.Secret]       = strLoader(Secret)
+  implicit val baseUrlLoader: play.api.ConfigLoader[lila.common.config.BaseUrl]      = strLoader(BaseUrl)
+  implicit val emailAddressLoader: play.api.ConfigLoader[lila.common.EmailAddress] = strLoader(EmailAddress.apply)
+  implicit val netDomainLoader: play.api.ConfigLoader[lila.common.config.NetDomain]    = strLoader(NetDomain)
+  implicit val assetDomainLoader: play.api.ConfigLoader[lila.common.config.AssetDomain]  = strLoader(AssetDomain)
+  implicit val assetBaseUrlLoader: play.api.ConfigLoader[lila.common.config.AssetBaseUrl] = strLoader(AssetBaseUrl)
+  implicit val rateLimitLoader: play.api.ConfigLoader[lila.common.config.RateLimit]    = boolLoader(RateLimit)
+  implicit val netLoader: play.api.ConfigLoader[lila.common.config.NetConfig]          = AutoConfig.loader[NetConfig]
 
   implicit val strListLoader: ConfigLoader[List[String]] = ConfigLoader.seqStringLoader.map(_.toList)
 

@@ -16,7 +16,7 @@ final class PgnDump(
     getSwissName: lila.swiss.GetSwissName
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val lang = lila.i18n.defaultLang
+  implicit private val lang: play.api.i18n.Lang = lila.i18n.defaultLang
 
   def apply(
       game: Game,

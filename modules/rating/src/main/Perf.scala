@@ -120,7 +120,7 @@ case object Perf {
     val default = Streak(0, 0)
   }
 
-  implicit val perfBSONHandler = new BSON[Perf] {
+  implicit val perfBSONHandler: lila.db.BSON[lila.rating.Perf] = new BSON[Perf] {
 
     import Glicko.glickoBSONHandler
 
@@ -143,7 +143,7 @@ case object Perf {
       )
   }
 
-  implicit val stormBSONHandler  = Macros.handler[Storm]
-  implicit val racerBSONHandler  = Macros.handler[Racer]
-  implicit val streakBSONHandler = Macros.handler[Streak]
+  implicit val stormBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.rating.Perf.Storm]  = Macros.handler[Storm]
+  implicit val racerBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.rating.Perf.Racer]  = Macros.handler[Racer]
+  implicit val streakBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.rating.Perf.Streak] = Macros.handler[Streak]
 }

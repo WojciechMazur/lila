@@ -22,7 +22,7 @@ object StudyTopic {
       case _                                                       => none
     }
 
-  implicit val topicIso = lila.common.Iso.string[StudyTopic](StudyTopic.apply, _.value)
+  implicit val topicIso: lila.common.Iso.StringIso[lila.study.StudyTopic] = lila.common.Iso.string[StudyTopic](StudyTopic.apply, _.value)
 }
 
 case class StudyTopics(value: List[StudyTopic]) extends AnyVal {
@@ -98,7 +98,7 @@ final class StudyTopicApi(topicRepo: StudyTopicRepo, userTopicRepo: StudyUserTop
     }
 
   private case class TagifyTopic(value: String)
-  implicit private val TagifyTopicReads = Json.reads[TagifyTopic]
+  implicit private val TagifyTopicReads: play.api.libs.json.Reads[StudyTopicApi.this.TagifyTopic] = Json.reads[TagifyTopic]
 
   def userTopics(user: User, json: String): Funit = {
     val topics =

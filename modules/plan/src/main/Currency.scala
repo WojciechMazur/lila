@@ -77,7 +77,7 @@ final class CurrencyApi(
 object CurrencyApi {
 
   case class Config(appId: config.Secret)
-  implicit val currencyConfigLoader = AutoConfig.loader[Config]
+  implicit val currencyConfigLoader: play.api.ConfigLoader[lila.plan.CurrencyApi.Config] = AutoConfig.loader[Config]
 
   val acceptableCurrencies: Set[Currency] = payPalCurrencies intersect stripeCurrencies
 

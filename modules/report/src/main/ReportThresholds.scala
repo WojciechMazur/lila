@@ -24,9 +24,9 @@ private object ReportThresholds {
       t => Ints(List(t.mid, t.high))
     )
 
-  implicit val scoreThresholdsBsonHandler  = lila.db.dsl.isoHandler(thresholdsIso)
-  implicit val scoreThresholdsStringReader = StringReader.fromIso(thresholdsIso)
-  implicit val scoreThresholdsFormable =
+  implicit val scoreThresholdsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.report.ScoreThresholds]  = lila.db.dsl.isoHandler(thresholdsIso)
+  implicit val scoreThresholdsStringReader: lila.memo.SettingStore.StringReader[lila.report.ScoreThresholds] = StringReader.fromIso(thresholdsIso)
+  implicit val scoreThresholdsFormable: lila.memo.SettingStore.Formable[lila.report.ScoreThresholds] =
     new Formable[ScoreThresholds](t => Form(single("v" -> text)) fill thresholdsIso.to(t))
 
   def makeScoreSetting(store: lila.memo.SettingStore.Builder) =

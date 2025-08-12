@@ -104,5 +104,5 @@ object PgnImport {
 
   import reactivemongo.api.bson.Macros
   import ByteArray.ByteArrayBSONHandler
-  implicit val pgnImportBSONHandler = Macros.handler[PgnImport]
+  implicit val pgnImportBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.game.PgnImport] = Macros.handler[PgnImport]
 }

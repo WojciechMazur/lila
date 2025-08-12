@@ -21,9 +21,9 @@ private object IrwinThresholds {
       t => Ints(List(t.report, t.mark))
     )
 
-  implicit val thresholdsBsonHandler  = lila.db.dsl.isoHandler(thresholdsIso)
-  implicit val thresholdsStringReader = StringReader.fromIso(thresholdsIso)
-  implicit val thresholdsFormable =
+  implicit val thresholdsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.irwin.IrwinThresholds]  = lila.db.dsl.isoHandler(thresholdsIso)
+  implicit val thresholdsStringReader: lila.memo.SettingStore.StringReader[lila.irwin.IrwinThresholds] = StringReader.fromIso(thresholdsIso)
+  implicit val thresholdsFormable: lila.memo.SettingStore.Formable[lila.irwin.IrwinThresholds] =
     new Formable[IrwinThresholds](t => Form(single("v" -> text)) fill thresholdsIso.to(t))
 
   def makeSetting(name: String, store: lila.memo.SettingStore.Builder) =

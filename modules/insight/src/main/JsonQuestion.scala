@@ -96,5 +96,5 @@ object JsonQuestion {
       }.toMap
     )
 
-  implicit val QuestionFormats = Json.format[JsonQuestion]
+  implicit val QuestionFormats: play.api.libs.json.OFormat[lila.insight.JsonQuestion] = Json.format[JsonQuestion]
 }

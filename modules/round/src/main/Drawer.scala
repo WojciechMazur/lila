@@ -14,7 +14,7 @@ final private[round] class Drawer(
     isBotSync: lila.common.LightUser.IsBotSync
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val chatLang = defaultLang
+  implicit private val chatLang: play.api.i18n.Lang = defaultLang
 
   def autoThreefold(game: Game): Fu[Option[Pov]] = game.drawable ??
     Pov(game)

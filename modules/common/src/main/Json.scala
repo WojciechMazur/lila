@@ -53,9 +53,9 @@ object Json {
     Writes[O](o => JsString(to(o)))
   )
 
-  implicit val centisReads = Reads.of[Int] map chess.Centis.apply
+  implicit val centisReads: play.api.libs.json.Reads[chess.Centis] = Reads.of[Int] map chess.Centis.apply
 
-  implicit val jodaWrites = Writes[DateTime] { time =>
+  implicit val jodaWrites: play.api.libs.json.Writes[org.joda.time.DateTime] = Writes[DateTime] { time =>
     JsNumber(time.getMillis)
   }
 
@@ -74,7 +74,7 @@ object Json {
     JsString(u.uci)
   }
 
-  implicit def openingFamilyReads = Reads[LilaOpeningFamily] { f =>
+  implicit def openingFamilyReads: play.api.libs.json.Reads[lila.common.LilaOpeningFamily] = Reads[LilaOpeningFamily] { f =>
     f.get[String]("key")
       .flatMap(LilaOpeningFamily.find)
       .fold[JsResult[LilaOpeningFamily]](JsError(Nil))(JsSuccess(_))

@@ -9,7 +9,7 @@ object Socket extends Socket {
   case class Sri(value: String) extends AnyVal with StringValue
 
   val sriIso             = lila.common.Iso.string[Sri](Sri.apply, _.value)
-  implicit val sriFormat = lila.common.Json.stringIsoFormat(sriIso)
+  implicit val sriFormat: play.api.libs.json.Format[lila.socket.Socket.Sri] = lila.common.Json.stringIsoFormat(sriIso)
 
   case class Sris(sris: Set[Sri])
 
@@ -19,8 +19,8 @@ object Socket extends Socket {
   }
 
   val socketVersionIso             = lila.common.Iso.int[SocketVersion](SocketVersion.apply, _.value)
-  implicit val socketVersionFormat = lila.common.Json.intIsoFormat(socketVersionIso)
-  implicit val socketVersionZero   = Zero[SocketVersion](SocketVersion(0))
+  implicit val socketVersionFormat: play.api.libs.json.Format[lila.socket.Socket.SocketVersion] = lila.common.Json.intIsoFormat(socketVersionIso)
+  implicit val socketVersionZero: alleycats.Zero[lila.socket.Socket.SocketVersion]   = Zero[SocketVersion](SocketVersion(0))
 
   case class GetVersion(promise: Promise[SocketVersion])
 

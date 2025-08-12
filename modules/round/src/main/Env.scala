@@ -64,7 +64,7 @@ final class Env(
 
   import lightUserApi._
 
-  implicit private val animationLoader = durationLoader(AnimationDuration)
+  implicit private val animationLoader: play.api.ConfigLoader[lila.round.AnimationDuration] = durationLoader(AnimationDuration)
   private val config                   = appConfig.get[RoundConfig]("round")(AutoConfig.loader)
 
   private val defaultGoneWeight                      = fuccess(1f)

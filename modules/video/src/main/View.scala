@@ -34,7 +34,7 @@ object View {
   import lila.db.BSON
   import BSON.jodaDateTimeHandler
 
-  implicit val viewBSONHandler = new BSON[View] {
+  implicit val viewBSONHandler: lila.db.BSON[lila.video.View] = new BSON[View] {
 
     import BSONFields._
 

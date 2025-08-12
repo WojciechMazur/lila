@@ -7,7 +7,7 @@ import lila.user.LightUserApi
 
 final class JsonView(lightUserApi: LightUserApi, userJson: lila.user.JsonView) {
 
-  implicit val teamWrites = OWrites[Team] { team =>
+  implicit val teamWrites: play.api.libs.json.OWrites[lila.team.Team] = OWrites[Team] { team =>
     Json
       .obj(
         "id"          -> team.id,
@@ -20,7 +20,7 @@ final class JsonView(lightUserApi: LightUserApi, userJson: lila.user.JsonView) {
       )
   }
 
-  implicit private val requestWrites = OWrites[Request] { req =>
+  implicit private val requestWrites: play.api.libs.json.OWrites[lila.team.Request] = OWrites[Request] { req =>
     Json
       .obj(
         "userId"  -> req.user,
@@ -31,7 +31,7 @@ final class JsonView(lightUserApi: LightUserApi, userJson: lila.user.JsonView) {
       .add("declined" -> req.declined)
   }
 
-  implicit val requestWithUserWrites = OWrites[RequestWithUser] { case RequestWithUser(req, user) =>
+  implicit val requestWithUserWrites: play.api.libs.json.OWrites[lila.team.RequestWithUser] = OWrites[RequestWithUser] { case RequestWithUser(req, user) =>
     Json.obj(
       "request" -> req,
       "user"    -> userJson.full(user, withRating = true, withProfile = false)

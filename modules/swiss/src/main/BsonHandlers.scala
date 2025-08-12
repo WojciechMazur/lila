@@ -11,18 +11,18 @@ import lila.user.User
 
 object BsonHandlers {
 
-  implicit val variantHandler       = variantByKeyHandler
-  implicit val clockHandler         = clockConfigHandler
-  implicit val swissPointsHandler   = intAnyValHandler[Swiss.Points](_.double, Swiss.Points.apply)
-  implicit val swissTieBreakHandler = doubleAnyValHandler[Swiss.TieBreak](_.value, Swiss.TieBreak.apply)
-  implicit val swissPerformanceHandler =
+  implicit val variantHandler: reactivemongo.api.bson.BSONHandler[chess.variant.Variant]       = variantByKeyHandler
+  implicit val clockHandler: reactivemongo.api.bson.BSONHandler[chess.Clock.Config]         = clockConfigHandler
+  implicit val swissPointsHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.Swiss.Points]   = intAnyValHandler[Swiss.Points](_.double, Swiss.Points.apply)
+  implicit val swissTieBreakHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.Swiss.TieBreak] = doubleAnyValHandler[Swiss.TieBreak](_.value, Swiss.TieBreak.apply)
+  implicit val swissPerformanceHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.Swiss.Performance] =
     floatAnyValHandler[Swiss.Performance](_.value, Swiss.Performance.apply)
-  implicit val swissScoreHandler  = intAnyValHandler[Swiss.Score](_.value, Swiss.Score.apply)
-  implicit val roundNumberHandler = intAnyValHandler[SwissRound.Number](_.value, SwissRound.Number.apply)
-  implicit val swissIdHandler     = stringAnyValHandler[Swiss.Id](_.value, Swiss.Id.apply)
-  implicit val playerIdHandler    = stringAnyValHandler[SwissPlayer.Id](_.value, SwissPlayer.Id.apply)
+  implicit val swissScoreHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.Swiss.Score]  = intAnyValHandler[Swiss.Score](_.value, Swiss.Score.apply)
+  implicit val roundNumberHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.SwissRound.Number] = intAnyValHandler[SwissRound.Number](_.value, SwissRound.Number.apply)
+  implicit val swissIdHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.Swiss.Id]     = stringAnyValHandler[Swiss.Id](_.value, Swiss.Id.apply)
+  implicit val playerIdHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.SwissPlayer.Id]    = stringAnyValHandler[SwissPlayer.Id](_.value, SwissPlayer.Id.apply)
 
-  implicit val playerHandler = new BSON[SwissPlayer] {
+  implicit val playerHandler: lila.db.BSON[lila.swiss.SwissPlayer] = new BSON[SwissPlayer] {
     import SwissPlayer.Fields._
     def reads(r: BSON.Reader) =
       SwissPlayer(
@@ -54,7 +54,7 @@ object BsonHandlers {
       )
   }
 
-  implicit val pairingStatusHandler = lila.db.dsl.quickHandler[SwissPairing.Status](
+  implicit val pairingStatusHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.SwissPairing.Status] = lila.db.dsl.quickHandler[SwissPairing.Status](
     {
       case BSONBoolean(true)  => Left(SwissPairing.Ongoing)
       case BSONInteger(index) => Right(Color.fromWhite(index == 0).some)
@@ -66,7 +66,7 @@ object BsonHandlers {
       case _              => BSONNull
     }
   )
-  implicit val pairingHandler = new BSON[SwissPairing] {
+  implicit val pairingHandler: lila.db.BSON[lila.swiss.SwissPairing] = new BSON[SwissPairing] {
     import SwissPairing.Fields._
     def reads(r: BSON.Reader) =
       r.get[List[User.ID]](players) match {
@@ -95,7 +95,7 @@ object BsonHandlers {
 
   import SwissCondition.BSONHandlers.AllBSONHandler
 
-  implicit val settingsHandler = new BSON[Swiss.Settings] {
+  implicit val settingsHandler: lila.db.BSON[lila.swiss.Swiss.Settings] = new BSON[Swiss.Settings] {
     def reads(r: BSON.Reader) =
       Swiss.Settings(
         nbRounds = r.get[Int]("n"),
@@ -124,7 +124,7 @@ object BsonHandlers {
       )
   }
 
-  implicit val swissHandler = Macros.handler[Swiss]
+  implicit val swissHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.Swiss] = Macros.handler[Swiss]
 
   // "featurable" mostly means that the tournament isn't over yet
   def addFeaturable(s: Swiss) =
@@ -136,6 +136,6 @@ object BsonHandlers {
     }
 
   import Swiss.IdName
-  implicit val SwissIdNameBSONHandler = Macros.handler[IdName]
-  implicit val SwissBanBSONHandler    = Macros.handler[SwissBan]
+  implicit val SwissIdNameBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.Swiss.IdName] = Macros.handler[IdName]
+  implicit val SwissBanBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissBan]    = Macros.handler[SwissBan]
 }

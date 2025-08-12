@@ -63,7 +63,7 @@ case class Perfs(
     }
   }
 
-  implicit private val ratingOrdering = Ordering.by[(PerfType, Perf), Int](_._2.intRating)
+  implicit private val ratingOrdering: scala.math.Ordering[(lila.rating.PerfType, lila.rating.Perf)] = Ordering.by[(PerfType, Perf), Int](_._2.intRating)
 
   def bestPerfs(nb: Int): List[(PerfType, Perf)] = {
     val ps = PerfType.nonPuzzle map { pt =>
@@ -271,7 +271,7 @@ case object Perfs {
 
   val perfsBSONHandler = new BSON[Perfs] {
 
-    implicit def perfHandler = Perf.perfBSONHandler
+    implicit def perfHandler: lila.db.BSON[lila.rating.Perf] = Perf.perfBSONHandler
 
     def reads(r: BSON.Reader): Perfs = {
       @inline def perf(key: String) = r.getO[Perf](key) getOrElse Perf.default

@@ -280,9 +280,9 @@ private object RelayFetch {
         )
     }
     case class RoundJson(pairings: List[RoundJsonPairing])
-    implicit val pairingPlayerReads = Json.reads[PairingPlayer]
-    implicit val roundPairingReads  = Json.reads[RoundJsonPairing]
-    implicit val roundReads         = Json.reads[RoundJson]
+    implicit val pairingPlayerReads: play.api.libs.json.Reads[lila.relay.RelayFetch.DgtJson.PairingPlayer] = Json.reads[PairingPlayer]
+    implicit val roundPairingReads: play.api.libs.json.Reads[lila.relay.RelayFetch.DgtJson.RoundJsonPairing]  = Json.reads[RoundJsonPairing]
+    implicit val roundReads: play.api.libs.json.Reads[lila.relay.RelayFetch.DgtJson.RoundJson]         = Json.reads[RoundJson]
 
     case class GameJson(moves: List[String], result: Option[String]) {
       def toPgn(extraTags: Tags = Tags.empty) = {
@@ -295,7 +295,7 @@ private object RelayFetch {
         s"$extraTags\n\n$strMoves"
       }
     }
-    implicit val gameReads = Json.reads[GameJson]
+    implicit val gameReads: play.api.libs.json.Reads[lila.relay.RelayFetch.DgtJson.GameJson] = Json.reads[GameJson]
   }
 
   object multiPgnToGames {

@@ -11,21 +11,21 @@ import lila.user.User
 
 final private[simul] class SimulRepo(val coll: Coll)(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val SimulStatusBSONHandler = tryHandler[SimulStatus](
+  implicit private val SimulStatusBSONHandler: reactivemongo.api.bson.BSONHandler[lila.simul.SimulStatus] = tryHandler[SimulStatus](
     { case BSONInteger(v) => SimulStatus(v) toTry s"No such simul status: $v" },
     x => BSONInteger(x.id)
   )
-  implicit private val ChessStatusBSONHandler = lila.game.BSONHandlers.StatusBSONHandler
-  implicit private val VariantBSONHandler = tryHandler[Variant](
+  implicit private val ChessStatusBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Status] = lila.game.BSONHandlers.StatusBSONHandler
+  implicit private val VariantBSONHandler: reactivemongo.api.bson.BSONHandler[chess.variant.Variant] = tryHandler[Variant](
     { case BSONInteger(v) => Variant(v) toTry s"No such variant: $v" },
     x => BSONInteger(x.id)
   )
   import chess.Clock.Config
-  implicit private val clockHandler         = Macros.handler[Config]
-  implicit private val ClockBSONHandler     = Macros.handler[SimulClock]
-  implicit private val PlayerBSONHandler    = Macros.handler[SimulPlayer]
-  implicit private val ApplicantBSONHandler = Macros.handler[SimulApplicant]
-  implicit private val SimulPairingBSONHandler = new BSON[SimulPairing] {
+  implicit private val clockHandler: reactivemongo.api.bson.BSONDocumentHandler[chess.Clock.Config]         = Macros.handler[Config]
+  implicit private val ClockBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.simul.SimulClock]     = Macros.handler[SimulClock]
+  implicit private val PlayerBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.simul.SimulPlayer]    = Macros.handler[SimulPlayer]
+  implicit private val ApplicantBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.simul.SimulApplicant] = Macros.handler[SimulApplicant]
+  implicit private val SimulPairingBSONHandler: lila.db.BSON[lila.simul.SimulPairing] = new BSON[SimulPairing] {
     def reads(r: BSON.Reader) =
       SimulPairing(
         player = r.get[SimulPlayer]("player"),
@@ -44,7 +44,7 @@ final private[simul] class SimulRepo(val coll: Coll)(implicit ec: scala.concurre
       )
   }
 
-  implicit private val SimulBSONHandler = Macros.handler[Simul]
+  implicit private val SimulBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.simul.Simul] = Macros.handler[Simul]
 
   private val createdSelect  = $doc("status" -> SimulStatus.Created.id)
   private val startedSelect  = $doc("status" -> SimulStatus.Started.id)

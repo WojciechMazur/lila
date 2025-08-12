@@ -16,9 +16,9 @@ private object TutorBsonHandlers {
   import lila.rating.BSONHandlers.perfTypeIdHandler
   import lila.analyse.AnalyseBsonHandlers.accuracyPercentHandler
 
-  implicit val ratingHandler   = doubleAsIntHandler[Rating](_.value, Rating.apply, 100)
-  implicit val durationHandler = lila.db.dsl.minutesHandler
-  implicit val ratioHandler    = percentAsIntHandler[GoodPercent](_.value, GoodPercent.apply)
+  implicit val ratingHandler: reactivemongo.api.bson.BSONHandler[lila.tutor.Rating]   = doubleAsIntHandler[Rating](_.value, Rating.apply, 100)
+  implicit val durationHandler: reactivemongo.api.bson.BSONHandler[scala.concurrent.duration.FiniteDuration] = lila.db.dsl.minutesHandler
+  implicit val ratioHandler: reactivemongo.api.bson.BSONHandler[lila.tutor.GoodPercent]    = percentAsIntHandler[GoodPercent](_.value, GoodPercent.apply)
 
   implicit def colorMapHandler[A: BSONHandler]: BSONHandler[Color.Map[A]] =
     implicitly[BSONHandler[Map[String, A]]]
@@ -27,7 +27,7 @@ private object TutorBsonHandlers {
         map => Map("w" -> map.white, "b" -> map.black)
       )
 
-  implicit private def valueCountHandler[V](implicit handler: BSONHandler[V]) =
+  implicit private def valueCountHandler[V](implicit handler: BSONHandler[V]): reactivemongo.api.bson.BSONHandler[Option[lila.tutor.ValueCount[V]]] =
     quickHandler[Option[ValueCount[V]]](
       {
         case arr: BSONArray =>
@@ -60,13 +60,13 @@ private object TutorBsonHandlers {
     )
 
   // implicit val timeReportHandler    = Macros.handler[TutorTimeReport]
-  implicit val openingFamilyHandler = Macros.handler[TutorOpeningFamily]
-  implicit val colorOpeningsHandler = Macros.handler[TutorColorOpenings]
+  implicit val openingFamilyHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorOpeningFamily] = Macros.handler[TutorOpeningFamily]
+  implicit val colorOpeningsHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorColorOpenings] = Macros.handler[TutorColorOpenings]
   // implicit val openingsHandler      = Macros.handler[Color.Map[TutorColorOpenings]]
 
-  implicit val phaseHandler = Macros.handler[TutorPhase]
+  implicit val phaseHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorPhase] = Macros.handler[TutorPhase]
 
-  implicit val flaggingHandler = Macros.handler[TutorFlagging]
+  implicit val flaggingHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorFlagging] = Macros.handler[TutorFlagging]
   // implicit val phasesHandler = Macros.handler[TutorPhases]
 
   // implicit val perfReportHandler = Macros.handler[TutorPerfReport]
@@ -78,9 +78,9 @@ private object TutorBsonHandlers {
   //     },
   //     _.mapKeys(_.key)
   //   )
-  implicit val meanRatingHandler = intAnyValHandler[MeanRating](_.value, MeanRating.apply)
-  implicit val perfStatsHandler  = Macros.handler[InsightPerfStats]
-  implicit val perfReportHandler = Macros.handler[TutorPerfReport]
-  implicit val reportHandler     = Macros.handler[TutorFullReport]
+  implicit val meanRatingHandler: reactivemongo.api.bson.BSONHandler[lila.insight.MeanRating] = intAnyValHandler[MeanRating](_.value, MeanRating.apply)
+  implicit val perfStatsHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.insight.InsightPerfStats]  = Macros.handler[InsightPerfStats]
+  implicit val perfReportHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorPerfReport] = Macros.handler[TutorPerfReport]
+  implicit val reportHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tutor.TutorFullReport]     = Macros.handler[TutorFullReport]
 
 }

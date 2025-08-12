@@ -17,7 +17,7 @@ final class JsonView(
 
   import Challenge._
 
-  implicit private val RegisteredWrites = OWrites[Challenger.Registered] { r =>
+  implicit private val RegisteredWrites: play.api.libs.json.OWrites[lila.challenge.Challenge.Challenger.Registered] = OWrites[Challenger.Registered] { r =>
     val light = getLightUser(r.id)
     Json
       .obj(
@@ -50,7 +50,7 @@ final class JsonView(
       "socketVersion" -> socketVersion
     )
 
-  implicit private val openWrites = Json.writes[Challenge.Open]
+  implicit private val openWrites: play.api.libs.json.OWrites[lila.challenge.Challenge.Open] = Json.writes[Challenge.Open]
 
   def apply(direction: Option[Direction])(c: Challenge)(implicit lang: Lang): JsObject =
     Json

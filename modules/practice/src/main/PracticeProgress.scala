@@ -43,7 +43,7 @@ object PracticeProgress {
   case class Id(value: String) extends AnyVal
 
   case class NbMoves(value: Int) extends AnyVal
-  implicit val nbMovesIso = lila.common.Iso.int[NbMoves](NbMoves.apply, _.value)
+  implicit val nbMovesIso: lila.common.Iso.IntIso[lila.practice.PracticeProgress.NbMoves] = lila.common.Iso.int[NbMoves](NbMoves.apply, _.value)
 
   case class OnComplete(userId: User.ID, studyId: Study.Id, chapterId: Chapter.Id)
 

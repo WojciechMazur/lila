@@ -120,7 +120,7 @@ final class RemoteSocket(
   }
 
   final class StoppableSender(val conn: PubSub[String, String], channel: Channel) extends Sender {
-    def apply(msg: String)               = if (!stopping) send(channel, msg).unit
+    def apply(msg: String)               = if (!stopping) super.send(channel, msg).unit
     def sticky(_id: String, msg: String) = apply(msg)
   }
 

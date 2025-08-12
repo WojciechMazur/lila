@@ -225,6 +225,6 @@ object StripeClient {
       @ConfigName("keys.secret") secretKey: Secret,
       products: ProductIds
   )
-  implicit private[plan] val productsLoader     = AutoConfig.loader[ProductIds]
-  implicit private[plan] val stripeConfigLoader = AutoConfig.loader[Config]
+  implicit private[plan] val productsLoader: play.api.ConfigLoader[lila.plan.ProductIds]     = AutoConfig.loader[ProductIds]
+  implicit private[plan] val stripeConfigLoader: play.api.ConfigLoader[lila.plan.StripeClient.Config] = AutoConfig.loader[Config]
 }

@@ -71,7 +71,7 @@ final class LilaComponents(ctx: ApplicationLoader.Context) extends BuiltInCompon
       controllerComponents
     )
 
-  implicit def system = actorSystem
+  implicit def system: akka.actor.ActorSystem = actorSystem
 
   implicit lazy val httpClient: StandaloneWSClient = {
     import play.shaded.ahc.org.asynchttpclient.DefaultAsyncHttpClient
@@ -91,7 +91,7 @@ final class LilaComponents(ctx: ApplicationLoader.Context) extends BuiltInCompon
   }
 
   // dev assets
-  implicit def mimeTypes       = fileMimeTypes
+  implicit def mimeTypes: play.api.http.FileMimeTypes       = fileMimeTypes
   lazy val devAssetsController = wire[ExternalAssets]
 
   lazy val shutdown = CoordinatedShutdown(system)

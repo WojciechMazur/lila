@@ -18,7 +18,7 @@ final class Mailer(
     getSecondaryPermille: () => Int
 )(implicit system: ActorSystem) {
 
-  implicit private val blockingExecutionContext = system.dispatchers.lookup("blocking-smtp-dispatcher")
+  implicit private val blockingExecutionContext: akka.dispatch.MessageDispatcher = system.dispatchers.lookup("blocking-smtp-dispatcher")
 
   private val primaryClient   = new SMTPMailer(config.primary.toClientConfig)
   private val secondaryClient = new SMTPMailer(config.secondary.toClientConfig)
@@ -75,13 +75,13 @@ object Mailer {
       timeout = Mailer.timeout.toMillis.toInt.some
     )
   }
-  implicit val smtpLoader = AutoConfig.loader[Smtp]
+  implicit val smtpLoader: play.api.ConfigLoader[lila.mailer.Mailer.Smtp] = AutoConfig.loader[Smtp]
 
   case class Config(
       primary: Smtp,
       secondary: Smtp
   )
-  implicit val configLoader = AutoConfig.loader[Config]
+  implicit val configLoader: play.api.ConfigLoader[lila.mailer.Mailer.Config] = AutoConfig.loader[Config]
 
   case class Message(
       to: EmailAddress,

@@ -86,10 +86,10 @@ object Study {
   val previewNbChapters = 4
 
   case class Id(value: String) extends AnyVal with StringValue
-  implicit val idIso = lila.common.Iso.string[Id](Id.apply, _.value)
+  implicit val idIso: lila.common.Iso.StringIso[lila.study.Study.Id] = lila.common.Iso.string[Id](Id.apply, _.value)
 
   case class Name(value: String) extends AnyVal with StringValue
-  implicit val nameIso = lila.common.Iso.string[Name](Name.apply, _.value)
+  implicit val nameIso: lila.common.Iso.StringIso[lila.study.Study.Name] = lila.common.Iso.string[Name](Name.apply, _.value)
 
   case class IdName(_id: Id, name: Name) {
     def id = _id

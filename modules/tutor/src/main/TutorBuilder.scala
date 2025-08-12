@@ -39,7 +39,7 @@ final private class TutorBuilder(
 
   import TutorBsonHandlers._
   import TutorBuilder._
-  implicit private val insightApiImplicit = insightApi
+  implicit private val insightApiImplicit: lila.insight.InsightApi = insightApi
 
   val maxTime = fishnet.maxTime + 3.minutes
 

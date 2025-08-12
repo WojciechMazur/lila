@@ -35,14 +35,14 @@ trait LilaTypes {
   implicit val fUnitZero: Zero[Fu[Unit]]       = Zero(funit)
   implicit val fBooleanZero: Zero[Fu[Boolean]] = Zero(fuFalse)
 
-  implicit def fuZero[A](implicit az: Zero[A]) =
+  implicit def fuZero[A](implicit az: Zero[A]): alleycats.Zero[LilaTypes.this.Fu[A]] =
     new Zero[Fu[A]] {
       def zero = fuccess(az.zero)
     }
 
   implicit val durationZero: Zero[Duration] = Zero(Duration.Zero)
-  implicit val jsObjectZero                 = Zero(JsObject(Seq.empty))
-  implicit val jsResultZero                 = Zero(JsError(Seq.empty))
+  implicit val jsObjectZero: alleycats.Zero[play.api.libs.json.JsObject]                 = Zero(JsObject(Seq.empty))
+  implicit val jsResultZero: alleycats.Zero[play.api.libs.json.JsError]                 = Zero(JsError(Seq.empty))
 
   implicit val dateTimeOrdering: Ordering[DateTime] = Ordering.fromLessThan(_ isBefore _)
 }

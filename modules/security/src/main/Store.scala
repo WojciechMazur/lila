@@ -106,7 +106,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
       )
       .void >> uncacheAllOf(userId)
 
-  implicit private val UserSessionBSONHandler = Macros.handler[UserSession]
+  implicit private val UserSessionBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.security.UserSession] = Macros.handler[UserSession]
   def openSessions(userId: User.ID, nb: Int): Fu[List[UserSession]] =
     coll
       .find($doc("user" -> userId, "up" -> true))
@@ -153,7 +153,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
   private case class DedupInfo(_id: String, ip: String, ua: String) {
     def compositeKey = s"$ip $ua"
   }
-  implicit private val DedupInfoReader = Macros.reader[DedupInfo]
+  implicit private val DedupInfoReader: reactivemongo.api.bson.BSONDocumentReader[Store.this.DedupInfo] = Macros.reader[DedupInfo]
 
   def dedup(userId: User.ID, keepSessionId: String): Funit =
     coll
@@ -177,7 +177,7 @@ final class Store(val coll: Coll, cacheApi: lila.memo.CacheApi)(implicit
         coll.delete.one($inIds(olds)).void
       } >> uncacheAllOf(userId)
 
-  implicit private val IpAndFpReader = Macros.reader[IpAndFp]
+  implicit private val IpAndFpReader: reactivemongo.api.bson.BSONDocumentReader[lila.security.IpAndFp] = Macros.reader[IpAndFp]
 
   def shareAnIpOrFp(u1: User.ID, u2: User.ID): Fu[Boolean] =
     coll.aggregateExists(ReadPreference.secondaryPreferred) { framework =>
@@ -229,5 +229,5 @@ object Store {
 
   import FingerHash.fingerHashHandler
   import UserAgent.userAgentHandler
-  implicit val InfoReader = Macros.reader[Info]
+  implicit val InfoReader: reactivemongo.api.bson.BSONDocumentReader[lila.security.Store.Info] = Macros.reader[Info]
 }

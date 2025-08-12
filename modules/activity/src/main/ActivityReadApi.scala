@@ -32,7 +32,7 @@ final class ActivityReadApi(
   import BSONHandlers._
   import model._
 
-  implicit private val ordering = scala.math.Ordering.Double.TotalOrdering
+  implicit private val ordering: math.Ordering.Double.TotalOrdering.type = scala.math.Ordering.Double.TotalOrdering
 
   def recentAndPreload(u: User)(implicit lang: Lang): Fu[Vector[ActivityView]] =
     for {

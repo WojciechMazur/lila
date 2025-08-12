@@ -32,9 +32,9 @@ object RatingFactor {
   )
 
   object implicits {
-    implicit val ratingFactorsBsonHandler  = lila.db.dsl.isoHandler(ratingFactorsIso)
-    implicit val ratingFactorsStringReader = StringReader.fromIso(ratingFactorsIso)
-    implicit val ratingFactorsFormable =
+    implicit val ratingFactorsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.rating.RatingFactors]  = lila.db.dsl.isoHandler(ratingFactorsIso)
+    implicit val ratingFactorsStringReader: lila.memo.SettingStore.StringReader[lila.rating.RatingFactors] = StringReader.fromIso(ratingFactorsIso)
+    implicit val ratingFactorsFormable: lila.memo.SettingStore.Formable[lila.rating.RatingFactors] =
       new Formable[RatingFactors](rfs => Form(single("v" -> text)) fill write(rfs))
   }
 }

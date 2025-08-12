@@ -19,7 +19,7 @@ final private[timeline] class TimelinePush(
     teamCache: lila.team.Cached
 ) extends Actor {
 
-  implicit def ec = context.dispatcher
+  implicit def ec: scala.concurrent.ExecutionContextExecutor = context.dispatcher
 
   private val dedup = lila.memo.OnceEvery.hashCode[Atom](10 minutes)
 

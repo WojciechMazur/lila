@@ -108,5 +108,5 @@ private object FirebasePush {
       val url: String,
       val json: lila.common.config.Secret
   )
-  implicit val configLoader = AutoConfig.loader[Config]
+  implicit val configLoader: play.api.ConfigLoader[lila.push.FirebasePush.Config] = AutoConfig.loader[Config]
 }

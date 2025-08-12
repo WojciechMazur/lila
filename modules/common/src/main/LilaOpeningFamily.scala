@@ -35,5 +35,5 @@ object LilaOpeningFamily {
 
   lazy val familyList = families.values.toList.sortBy(_.name.value)
 
-  implicit val keyIso = Iso.string[Key](Key.apply, _.value)
+  implicit val keyIso: lila.common.Iso.StringIso[lila.common.LilaOpeningFamily.Key] = Iso.string[Key](Key.apply, _.value)
 }

@@ -102,10 +102,10 @@ object Chapter {
   val maxNodes = 3000
 
   case class Id(value: String) extends AnyVal with StringValue
-  implicit val idIso = lila.common.Iso.string[Id](Id.apply, _.value)
+  implicit val idIso: lila.common.Iso.StringIso[lila.study.Chapter.Id] = lila.common.Iso.string[Id](Id.apply, _.value)
 
   case class Name(value: String) extends AnyVal with StringValue
-  implicit val nameIso = lila.common.Iso.string[Name](Name.apply, _.value)
+  implicit val nameIso: lila.common.Iso.StringIso[lila.study.Chapter.Name] = lila.common.Iso.string[Name](Name.apply, _.value)
 
   sealed trait Like {
     val _id: Chapter.Id

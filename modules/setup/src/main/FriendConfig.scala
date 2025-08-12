@@ -56,7 +56,7 @@ object FriendConfig extends BaseHumanConfig {
   import lila.db.BSON
   import lila.db.dsl._
 
-  implicit private[setup] val friendConfigBSONHandler = new BSON[FriendConfig] {
+  implicit private[setup] val friendConfigBSONHandler: lila.db.BSON[lila.setup.FriendConfig] = new BSON[FriendConfig] {
 
     def reads(r: BSON.Reader): FriendConfig =
       FriendConfig(

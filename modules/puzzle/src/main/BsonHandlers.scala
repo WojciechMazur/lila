@@ -11,11 +11,11 @@ import lila.rating.Glicko
 
 object BsonHandlers {
 
-  implicit val PuzzleIdBSONHandler = stringIsoHandler(Puzzle.idIso)
+  implicit val PuzzleIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.puzzle.Puzzle.Id] = stringIsoHandler(Puzzle.idIso)
 
   import Puzzle.BSONFields._
 
-  implicit private[puzzle] val PuzzleBSONReader = new BSONDocumentReader[Puzzle] {
+  implicit private[puzzle] val PuzzleBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.puzzle.Puzzle] = new BSONDocumentReader[Puzzle] {
     def readDocument(r: BSONDocument) = for {
       id      <- r.getAsTry[Puzzle.Id](id)
       gameId  <- r.getAsTry[Game.ID](gameId)
@@ -38,7 +38,7 @@ object BsonHandlers {
     )
   }
 
-  implicit private[puzzle] val RoundIdHandler = tryHandler[PuzzleRound.Id](
+  implicit private[puzzle] val RoundIdHandler: reactivemongo.api.bson.BSONHandler[lila.puzzle.PuzzleRound.Id] = tryHandler[PuzzleRound.Id](
     { case BSONString(v) =>
       v split PuzzleRound.idSep match {
         case Array(userId, puzzleId) => Success(PuzzleRound.Id(userId, Puzzle.Id(puzzleId)))
@@ -48,7 +48,7 @@ object BsonHandlers {
     id => BSONString(id.toString)
   )
 
-  implicit private[puzzle] val RoundThemeHandler = tryHandler[PuzzleRound.Theme](
+  implicit private[puzzle] val RoundThemeHandler: reactivemongo.api.bson.BSONHandler[lila.puzzle.PuzzleRound.Theme] = tryHandler[PuzzleRound.Theme](
     { case BSONString(v) =>
       PuzzleTheme
         .find(v.tail)
@@ -59,7 +59,7 @@ object BsonHandlers {
     rt => BSONString(s"${if (rt.vote) "+" else "-"}${rt.theme}")
   )
 
-  implicit private[puzzle] val RoundHandler = new BSON[PuzzleRound] {
+  implicit private[puzzle] val RoundHandler: lila.db.BSON[lila.puzzle.PuzzleRound] = new BSON[PuzzleRound] {
     import PuzzleRound.BSONFields._
     def reads(r: BSON.Reader) = PuzzleRound(
       id = r.get[PuzzleRound.Id](id),

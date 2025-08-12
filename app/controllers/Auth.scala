@@ -562,7 +562,7 @@ final class Auth(
       case Some(user) => f(user)
     }
 
-  implicit private val limitedDefault = Zero[Result](rateLimited)
+  implicit private val limitedDefault: alleycats.Zero[play.api.mvc.Result] = Zero[Result](rateLimited)
 
   private[controllers] def HasherRateLimit =
     PasswordHasher.rateLimit[Result](enforce = env.net.rateLimit) _

@@ -31,7 +31,7 @@ final private[round] class Titivate(
     context setReceiveTimeout 30.seconds
   }
 
-  implicit def ec = context.system.dispatcher
+  implicit def ec: scala.concurrent.ExecutionContextExecutor = context.system.dispatcher
   def scheduler   = context.system.scheduler
 
   def scheduleNext(): Unit = scheduler.scheduleOnce(5 seconds, self, Run).unit

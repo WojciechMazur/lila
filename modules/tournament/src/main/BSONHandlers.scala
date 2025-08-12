@@ -13,29 +13,29 @@ import lila.user.User.lichessId
 
 object BSONHandlers {
 
-  implicit private[tournament] val statusBSONHandler = tryHandler[Status](
+  implicit private[tournament] val statusBSONHandler: reactivemongo.api.bson.BSONHandler[lila.tournament.Status] = tryHandler[Status](
     { case BSONInteger(v) => Status(v) toTry s"No such status: $v" },
     x => BSONInteger(x.id)
   )
 
-  implicit private[tournament] val scheduleFreqHandler = tryHandler[Schedule.Freq](
+  implicit private[tournament] val scheduleFreqHandler: reactivemongo.api.bson.BSONHandler[lila.tournament.Schedule.Freq] = tryHandler[Schedule.Freq](
     { case BSONString(v) => Schedule.Freq(v) toTry s"No such freq: $v" },
     x => BSONString(x.name)
   )
 
-  implicit private[tournament] val scheduleSpeedHandler = tryHandler[Schedule.Speed](
+  implicit private[tournament] val scheduleSpeedHandler: reactivemongo.api.bson.BSONHandler[lila.tournament.Schedule.Speed] = tryHandler[Schedule.Speed](
     { case BSONString(v) => Schedule.Speed(v) toTry s"No such speed: $v" },
     x => BSONString(x.key)
   )
 
-  implicit val scheduleWriter = BSONWriter[Schedule](s =>
+  implicit val scheduleWriter: reactivemongo.api.bson.BSONWriter[lila.tournament.Schedule] = BSONWriter[Schedule](s =>
     $doc(
       "freq"  -> s.freq,
       "speed" -> s.speed
     )
   )
 
-  implicit val tournamentClockBSONHandler = tryHandler[ClockConfig](
+  implicit val tournamentClockBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Clock.Config] = tryHandler[ClockConfig](
     { case doc: BSONDocument =>
       for {
         limit <- doc.getAsTry[Int]("limit")
@@ -49,11 +49,11 @@ object BSONHandlers {
       )
   )
 
-  implicit private val spotlightBSONHandler = Macros.handler[Spotlight]
+  implicit private val spotlightBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.Spotlight] = Macros.handler[Spotlight]
 
-  implicit val battleBSONHandler = Macros.handler[TeamBattle]
+  implicit val battleBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.TeamBattle] = Macros.handler[TeamBattle]
 
-  implicit private val leaderboardRatio =
+  implicit private val leaderboardRatio: reactivemongo.api.bson.BSONHandler[lila.tournament.LeaderboardApi.Ratio] =
     BSONIntegerHandler.as[LeaderboardApi.Ratio](
       i => LeaderboardApi.Ratio(i.toDouble / 100_000),
       r => (r.value * 100_000).toInt
@@ -61,7 +61,7 @@ object BSONHandlers {
 
   import Condition.BSONHandlers.AllBSONHandler
 
-  implicit val tournamentHandler = new BSON[Tournament] {
+  implicit val tournamentHandler: lila.db.BSON[lila.tournament.Tournament] = new BSON[Tournament] {
     def reads(r: BSON.Reader) = {
       val variant = r.intO("variant").fold[Variant](Variant.default)(Variant.orDefault)
       val position: Option[FEN] =
@@ -127,7 +127,7 @@ object BSONHandlers {
       )
   }
 
-  implicit val playerBSONHandler = new BSON[Player] {
+  implicit val playerBSONHandler: lila.db.BSON[lila.tournament.Player] = new BSON[Player] {
     def reads(r: BSON.Reader) =
       Player(
         _id = r str "_id",
@@ -157,7 +157,7 @@ object BSONHandlers {
       )
   }
 
-  implicit val pairingHandler = new BSON[Pairing] {
+  implicit val pairingHandler: lila.db.BSON[lila.tournament.Pairing] = new BSON[Pairing] {
     def reads(r: BSON.Reader) = {
       val users = r strsD "u"
       val user1 = users.headOption err "tournament pairing first user"
@@ -190,7 +190,7 @@ object BSONHandlers {
       )
   }
 
-  implicit val leaderboardEntryHandler = new BSON[LeaderboardApi.Entry] {
+  implicit val leaderboardEntryHandler: lila.db.BSON[lila.tournament.LeaderboardApi.Entry] = new BSON[LeaderboardApi.Entry] {
     def reads(r: BSON.Reader) =
       LeaderboardApi.Entry(
         id = r str "_id",
@@ -223,5 +223,5 @@ object BSONHandlers {
   }
 
   import LeaderboardApi.ChartData.AggregationResult
-  implicit val leaderboardAggregationResultBSONHandler = Macros.handler[AggregationResult]
+  implicit val leaderboardAggregationResultBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.LeaderboardApi.ChartData.AggregationResult] = Macros.handler[AggregationResult]
 }

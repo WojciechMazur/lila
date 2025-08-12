@@ -26,7 +26,7 @@ final class Mod(
   private def modApi    = env.mod.api
   private def assessApi = env.mod.assessApi
 
-  implicit private def asMod(holder: Holder) = AsMod(holder.user)
+  implicit private def asMod(holder: Holder): lila.report.Mod = AsMod(holder.user)
 
   def alt(username: String, v: Boolean) =
     OAuthModBody(_.CloseAccount) { me =>

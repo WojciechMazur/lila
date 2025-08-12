@@ -107,11 +107,11 @@ object Seek {
 
   import reactivemongo.api.bson._
   import lila.db.BSON.{ daysHandler, jodaDateTimeHandler }
-  implicit val lobbyPerfBSONHandler =
+  implicit val lobbyPerfBSONHandler: reactivemongo.api.bson.BSONHandler[lila.lobby.LobbyPerf] =
     BSONIntegerHandler.as[LobbyPerf](
       b => LobbyPerf(b.abs, b < 0),
       x => x.rating * (if (x.provisional) -1 else 1)
     )
-  implicit private[lobby] val lobbyUserBSONHandler = Macros.handler[LobbyUser]
-  implicit private[lobby] val seekBSONHandler      = Macros.handler[Seek]
+  implicit private[lobby] val lobbyUserBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.lobby.LobbyUser] = Macros.handler[LobbyUser]
+  implicit private[lobby] val seekBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.lobby.Seek]      = Macros.handler[Seek]
 }

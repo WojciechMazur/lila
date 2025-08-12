@@ -24,7 +24,7 @@ final private class DnsApi(
       mxCache get domain
     }
 
-  implicit private val DomainBSONHandler = stringAnyValHandler[Domain](_.value, Domain.apply)
+  implicit private val DomainBSONHandler: reactivemongo.api.bson.BSONHandler[lila.common.Domain] = stringAnyValHandler[Domain](_.value, Domain.apply)
 
   private val mxCache = mongoCache.noHeap[Domain.Lower, List[Domain]](
     "security.mx",

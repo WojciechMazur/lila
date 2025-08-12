@@ -154,7 +154,7 @@ object Player {
   case class UserInfo(id: String, rating: Int, provisional: Boolean)
 
   import reactivemongo.api.bson.Macros
-  implicit val holdAlertBSONHandler = Macros.handler[HoldAlert]
+  implicit val holdAlertBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.game.Player.HoldAlert] = Macros.handler[HoldAlert]
 
   object BSONFields {
 
@@ -184,7 +184,7 @@ object Player {
   private val ratingRange     = safeRange(0 to 4000) _
   private val ratingDiffRange = safeRange(-1000 to 1000) _
 
-  implicit val playerBSONHandler = new BSON[Builder] {
+  implicit val playerBSONHandler: lila.db.BSON[lila.game.Player.Builder] = new BSON[Builder] {
 
     import BSONFields._
     import Blurs._

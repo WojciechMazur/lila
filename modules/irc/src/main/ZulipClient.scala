@@ -73,7 +73,7 @@ private object ZulipClient {
 
   case class Config(domain: String, user: String, pass: Secret)
   import io.methvin.play.autoconfig._
-  implicit val zulipConfigLoader = AutoConfig.loader[Config]
+  implicit val zulipConfigLoader: play.api.ConfigLoader[lila.irc.ZulipClient.Config] = AutoConfig.loader[Config]
 
   object stream {
     object mod {

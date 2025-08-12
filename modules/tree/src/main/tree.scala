@@ -219,8 +219,8 @@ object Node {
   implicit private val posWrites: Writes[Pos] = Writes[Pos] { p =>
     JsString(p.key)
   }
-  implicit private val shapeCircleWrites = Json.writes[Shape.Circle]
-  implicit private val shapeArrowWrites  = Json.writes[Shape.Arrow]
+  implicit private val shapeCircleWrites: play.api.libs.json.OWrites[lila.tree.Node.Shape.Circle] = Json.writes[Shape.Circle]
+  implicit private val shapeArrowWrites: play.api.libs.json.OWrites[lila.tree.Node.Shape.Arrow]  = Json.writes[Shape.Arrow]
   implicit val shapeWrites: Writes[Shape] = Writes[Shape] {
     case s: Shape.Circle => shapeCircleWrites writes s
     case s: Shape.Arrow  => shapeArrowWrites writes s
@@ -248,11 +248,11 @@ object Node {
     case Comment.Author.Lichess        => JsString("lichess")
     case Comment.Author.Unknown        => JsNull
   }
-  implicit val commentWriter  = Json.writes[Node.Comment]
-  implicit val gamebookWriter = Json.writes[Node.Gamebook]
+  implicit val commentWriter: play.api.libs.json.OWrites[lila.tree.Node.Comment]  = Json.writes[Node.Comment]
+  implicit val gamebookWriter: play.api.libs.json.OWrites[lila.tree.Node.Gamebook] = Json.writes[Node.Gamebook]
   import Eval.JsonHandlers.evalWrites
 
-  @inline implicit private def toLilaJsObject(jo: JsObject) = new lila.base.LilaJsObject(jo)
+  @inline implicit private def toLilaJsObject(jo: JsObject): lila.base.LilaJsObject = new lila.base.LilaJsObject(jo)
 
   implicit val defaultNodeJsonWriter: Writes[Node] =
     makeNodeJsonWriter(alwaysChildren = true)

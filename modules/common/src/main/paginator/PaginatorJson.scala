@@ -5,7 +5,7 @@ import play.api.libs.json._
 
 object PaginatorJson {
 
-  implicit val maxPerPageWrites = Writes[config.MaxPerPage] { m =>
+  implicit val maxPerPageWrites: play.api.libs.json.Writes[lila.common.config.MaxPerPage] = Writes[config.MaxPerPage] { m =>
     JsNumber(m.value)
   }
 

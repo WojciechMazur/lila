@@ -69,7 +69,7 @@ object JsonView {
       case l: PlayerLine => playerLineWriter writes l
     }
 
-    implicit private val userLineWriter = OWrites[UserLine] { l =>
+    implicit private val userLineWriter: play.api.libs.json.OWrites[lila.chat.UserLine] = OWrites[UserLine] { l =>
       Json
         .obj(
           "u" -> l.username,
@@ -81,7 +81,7 @@ object JsonView {
         .add("title" -> l.title)
     }
 
-    implicit private val playerLineWriter = OWrites[PlayerLine] { l =>
+    implicit private val playerLineWriter: play.api.libs.json.OWrites[lila.chat.PlayerLine] = OWrites[PlayerLine] { l =>
       Json.obj(
         "c" -> l.color.name,
         "t" -> l.text

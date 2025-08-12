@@ -29,8 +29,8 @@ final class OpeningWikiApi(coll: Coll @@ WikiColl, explorer: OpeningExplorer, ca
 
   import OpeningWiki.Revision
 
-  implicit val revisionHandler = Macros.handler[Revision]
-  implicit val wikiHandler     = Macros.handler[OpeningWiki]
+  implicit val revisionHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.opening.OpeningWiki.Revision] = Macros.handler[Revision]
+  implicit val wikiHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.opening.OpeningWiki]     = Macros.handler[OpeningWiki]
 
   def apply(op: FullOpening, withRevisions: Boolean): Fu[OpeningWiki] = for {
     wiki <- cache get op.key

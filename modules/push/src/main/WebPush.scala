@@ -56,5 +56,5 @@ private object WebPush {
       val url: String,
       @ConfigName("vapid_public_key") val vapidPublicKey: String
   )
-  implicit val configLoader = AutoConfig.loader[Config]
+  implicit val configLoader: play.api.ConfigLoader[lila.push.WebPush.Config] = AutoConfig.loader[Config]
 }

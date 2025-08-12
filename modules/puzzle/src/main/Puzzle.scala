@@ -105,5 +105,5 @@ object Puzzle {
     val tagMe    = "tagMe" // pending phase & opening
   }
 
-  implicit val idIso = lila.common.Iso.string[Id](Id.apply, _.value)
+  implicit val idIso: lila.common.Iso.StringIso[lila.puzzle.Puzzle.Id] = lila.common.Iso.string[Id](Id.apply, _.value)
 }

@@ -18,7 +18,7 @@ object PublicLine {
 
   import reactivemongo.api.bson._
   import lila.db.dsl._
-  implicit private val SourceHandler = lila.db.dsl.tryHandler[Source](
+  implicit private val SourceHandler: reactivemongo.api.bson.BSONHandler[lila.hub.actorApi.shutup.PublicSource] = lila.db.dsl.tryHandler[Source](
     { case BSONString(v) =>
       v split ':' match {
         case Array("t", id)     => Success(Source.Tournament(id))
@@ -43,7 +43,7 @@ object PublicLine {
 
   private val objectHandler = Macros.handler[PublicLine]
 
-  implicit val PublicLineBSONHandler = lila.db.dsl.tryHandler[PublicLine](
+  implicit val PublicLineBSONHandler: reactivemongo.api.bson.BSONHandler[lila.shutup.PublicLine] = lila.db.dsl.tryHandler[PublicLine](
     {
       case doc: BSONDocument => objectHandler readTry doc
       case BSONString(text)  => Success(PublicLine(text, none, none))

@@ -9,10 +9,10 @@ import lila.common.Form.{ cleanNonEmptyText, formatter, variantFormat }
 
 object StudyForm {
 
-  implicit private val modeFormat =
+  implicit private val modeFormat: play.api.data.format.Formatter[lila.study.ChapterMaker.Mode] =
     formatter.stringOptionFormatter[ChapterMaker.Mode](_.key, ChapterMaker.Mode.apply)
 
-  implicit private val orientationFormat =
+  implicit private val orientationFormat: play.api.data.format.Formatter[lila.study.ChapterMaker.Orientation] =
     formatter.stringFormatter[ChapterMaker.Orientation](_.key, ChapterMaker.Orientation.apply)
 
   object importGame {

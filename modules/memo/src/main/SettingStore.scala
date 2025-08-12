@@ -61,55 +61,55 @@ object SettingStore {
   final class StringReader[A](val read: String => Option[A])
 
   object StringReader {
-    implicit val booleanReader = new StringReader[Boolean]({
+    implicit val booleanReader: lila.memo.SettingStore.StringReader[Boolean] = new StringReader[Boolean]({
       case "on" | "yes" | "true" | "1"  => true.some
       case "off" | "no" | "false" | "0" => false.some
       case _                            => none
     })
-    implicit val intReader                          = new StringReader[Int](_.toIntOption)
-    implicit val floatReader                        = new StringReader[Float](_.toFloatOption)
-    implicit val stringReader                       = new StringReader[String](some)
+    implicit val intReader: lila.memo.SettingStore.StringReader[Int]                          = new StringReader[Int](_.toIntOption)
+    implicit val floatReader: lila.memo.SettingStore.StringReader[Float]                        = new StringReader[Float](_.toFloatOption)
+    implicit val stringReader: lila.memo.SettingStore.StringReader[String]                       = new StringReader[String](some)
     def fromIso[A](iso: lila.common.Iso[String, A]) = new StringReader[A](v => iso.from(v).some)
   }
 
   object Strings {
     val stringsIso                  = lila.common.Iso.strings(",")
-    implicit val stringsBsonHandler = lila.db.dsl.isoHandler(stringsIso)
-    implicit val stringsReader      = StringReader.fromIso(stringsIso)
+    implicit val stringsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.common.Strings] = lila.db.dsl.isoHandler(stringsIso)
+    implicit val stringsReader: lila.memo.SettingStore.StringReader[lila.common.Strings]      = StringReader.fromIso(stringsIso)
   }
   object UserIds {
     val userIdsIso                  = lila.common.Iso.userIds(",")
-    implicit val userIdsBsonHandler = lila.db.dsl.isoHandler(userIdsIso)
-    implicit val userIdsReader      = StringReader.fromIso(userIdsIso)
+    implicit val userIdsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.common.UserIds] = lila.db.dsl.isoHandler(userIdsIso)
+    implicit val userIdsReader: lila.memo.SettingStore.StringReader[lila.common.UserIds]      = StringReader.fromIso(userIdsIso)
   }
   object Ints {
     val intsIso                  = lila.common.Iso.ints(",")
-    implicit val intsBsonHandler = lila.db.dsl.isoHandler(intsIso)
-    implicit val intsReader      = StringReader.fromIso(intsIso)
+    implicit val intsBsonHandler: reactivemongo.api.bson.BSONHandler[lila.common.Ints] = lila.db.dsl.isoHandler(intsIso)
+    implicit val intsReader: lila.memo.SettingStore.StringReader[lila.common.Ints]      = StringReader.fromIso(intsIso)
   }
   object Regex {
     val regexIso                  = lila.common.Iso.string[Regex](_.r, _.toString)
-    implicit val regexBsonHandler = lila.db.dsl.isoHandler(regexIso)
-    implicit val regexReader      = StringReader.fromIso(regexIso)
+    implicit val regexBsonHandler: reactivemongo.api.bson.BSONHandler[scala.util.matching.Regex] = lila.db.dsl.isoHandler(regexIso)
+    implicit val regexReader: lila.memo.SettingStore.StringReader[scala.util.matching.Regex]      = StringReader.fromIso(regexIso)
   }
 
   final class Formable[A](val form: A => Form[_])
   object Formable {
-    implicit val regexFormable = new Formable[Regex](v =>
+    implicit val regexFormable: lila.memo.SettingStore.Formable[scala.util.matching.Regex] = new Formable[Regex](v =>
       Form(
         single(
           "v" -> text.verifying(t => Try(t.r).isSuccess)
         )
       ) fill v.toString
     )
-    implicit val booleanFormable = new Formable[Boolean](v => Form(single("v" -> boolean)) fill v)
-    implicit val intFormable     = new Formable[Int](v => Form(single("v" -> number)) fill v)
-    implicit val floatFormable   = new Formable[Float](v => Form(single("v" -> bigDecimal)) fill v)
-    implicit val stringFormable  = new Formable[String](v => Form(single("v" -> text)) fill v)
-    implicit val stringsFormable = new Formable[lila.common.Strings](v =>
+    implicit val booleanFormable: lila.memo.SettingStore.Formable[Boolean] = new Formable[Boolean](v => Form(single("v" -> boolean)) fill v)
+    implicit val intFormable: lila.memo.SettingStore.Formable[Int]     = new Formable[Int](v => Form(single("v" -> number)) fill v)
+    implicit val floatFormable: lila.memo.SettingStore.Formable[Float]   = new Formable[Float](v => Form(single("v" -> bigDecimal)) fill v)
+    implicit val stringFormable: lila.memo.SettingStore.Formable[String]  = new Formable[String](v => Form(single("v" -> text)) fill v)
+    implicit val stringsFormable: lila.memo.SettingStore.Formable[lila.common.Strings] = new Formable[lila.common.Strings](v =>
       Form(single("v" -> text)) fill Strings.stringsIso.to(v)
     )
-    implicit val userIdsFormable = new Formable[lila.common.UserIds](v =>
+    implicit val userIdsFormable: lila.memo.SettingStore.Formable[lila.common.UserIds] = new Formable[lila.common.UserIds](v =>
       Form(single("v" -> text)) fill UserIds.userIdsIso.to(v)
     )
   }

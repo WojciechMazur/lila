@@ -12,7 +12,7 @@ import lila.user.User
 
 case class Rating(value: Double) extends AnyVal
 object Rating {
-  implicit val ordering = Ordering.by[Rating, Double](_.value)
+  implicit val ordering: scala.math.Ordering[lila.tutor.Rating] = Ordering.by[Rating, Double](_.value)
 }
 
 case class ValueCount[V](value: V, count: Int) {
@@ -68,7 +68,7 @@ case class GoodPercent(value: Double) extends AnyVal with Percent
 
 object GoodPercent {
   def apply(a: Double, b: Double): GoodPercent = GoodPercent(100 * a / b)
-  implicit val ordering                        = Ordering.by[GoodPercent, Double](_.value)
+  implicit val ordering: scala.math.Ordering[lila.tutor.GoodPercent]                        = Ordering.by[GoodPercent, Double](_.value)
 }
 
 // value from -1 (worse) to +1 (best)

@@ -112,6 +112,6 @@ object Eval {
       }
     )
 
-    implicit val evalWrites = Json.writes[Eval]
+    implicit val evalWrites: play.api.libs.json.OWrites[lila.tree.Eval] = Json.writes[Eval]
   }
 }

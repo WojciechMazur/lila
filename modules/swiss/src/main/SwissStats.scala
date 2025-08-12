@@ -31,7 +31,7 @@ final class SwissStatsApi(
   def apply(swiss: Swiss): Fu[Option[SwissStats]] =
     swiss.isFinished ?? cache.get(swiss.id).dmap(some).dmap(_.filter(_.games > 0))
 
-  implicit private val statsBSONHandler = Macros.handler[SwissStats]
+  implicit private val statsBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissStats] = Macros.handler[SwissStats]
 
   private val cache = mongoCache[Swiss.Id, SwissStats](
     64,

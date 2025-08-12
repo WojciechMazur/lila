@@ -142,14 +142,14 @@ object JsonApi {
 
   object readers {
     import play.api.libs.functional.syntax._
-    implicit val ClientVersionReads = Reads.of[String].map(Client.Version(_))
-    implicit val ClientPythonReads  = Reads.of[String].map(Client.Python(_))
-    implicit val ClientKeyReads     = Reads.of[String].map(Client.Key(_))
-    implicit val StockfishReads     = Json.reads[Request.Stockfish]
-    implicit val FishnetReads       = Json.reads[Request.Fishnet]
-    implicit val AcquireReads       = Json.reads[Request.Acquire]
-    implicit val ScoreReads         = Json.reads[Request.Evaluation.Score]
-    implicit val uciListReads = Reads.of[String] map { str =>
+    implicit val ClientVersionReads: play.api.libs.json.Reads[lila.fishnet.Client.Version] = Reads.of[String].map(Client.Version(_))
+    implicit val ClientPythonReads: play.api.libs.json.Reads[lila.fishnet.Client.Python]  = Reads.of[String].map(Client.Python(_))
+    implicit val ClientKeyReads: play.api.libs.json.Reads[lila.fishnet.Client.Key]     = Reads.of[String].map(Client.Key(_))
+    implicit val StockfishReads: play.api.libs.json.Reads[lila.fishnet.JsonApi.Request.Stockfish]     = Json.reads[Request.Stockfish]
+    implicit val FishnetReads: play.api.libs.json.Reads[lila.fishnet.JsonApi.Request.Fishnet]       = Json.reads[Request.Fishnet]
+    implicit val AcquireReads: play.api.libs.json.Reads[lila.fishnet.JsonApi.Request.Acquire]       = Json.reads[Request.Acquire]
+    implicit val ScoreReads: play.api.libs.json.Reads[lila.fishnet.JsonApi.Request.Evaluation.Score]         = Json.reads[Request.Evaluation.Score]
+    implicit val uciListReads: play.api.libs.json.Reads[List[chess.format.Uci]] = Reads.of[String] map { str =>
       ~Uci.readList(str)
     }
 
@@ -161,7 +161,7 @@ object JsonApi {
         (__ \ "nps").readNullable[Long].map(_.map(_.toSaturatedInt)) and
         (__ \ "depth").readNullable[Int]
     )(Request.Evaluation.apply _)
-    implicit val EvaluationOptionReads = Reads[Option[Request.Evaluation.OrSkipped]] {
+    implicit val EvaluationOptionReads: play.api.libs.json.Reads[Option[lila.fishnet.JsonApi.Request.Evaluation.OrSkipped]] = Reads[Option[Request.Evaluation.OrSkipped]] {
       case JsNull => JsSuccess(None)
       case obj =>
         if (~(obj boolean "skipped")) JsSuccess(Left(Request.Evaluation.Skipped).some)
@@ -171,14 +171,14 @@ object JsonApi {
   }
 
   object writers {
-    implicit val VariantWrites = Writes[Variant] { v =>
+    implicit val VariantWrites: play.api.libs.json.Writes[chess.variant.Variant] = Writes[Variant] { v =>
       JsString(v.key)
     }
     implicit val GameWrites: Writes[Game] = Json.writes[Game]
-    implicit val WorkIdWrites = Writes[Work.Id] { id =>
+    implicit val WorkIdWrites: play.api.libs.json.Writes[lila.fishnet.Work.Id] = Writes[Work.Id] { id =>
       JsString(id.value)
     }
-    implicit val WorkWrites = OWrites[Work] { work =>
+    implicit val WorkWrites: play.api.libs.json.OWrites[lila.fishnet.JsonApi.Work] = OWrites[Work] { work =>
       (work match {
         case a: Analysis =>
           Json.obj(

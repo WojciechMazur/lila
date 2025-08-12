@@ -31,8 +31,8 @@ object PicfitImage {
 
   case class Id(value: String) extends AnyVal with StringValue
 
-  implicit val imageIdBSONHandler = stringAnyValHandler[PicfitImage.Id](_.value, PicfitImage.Id.apply)
-  implicit val imageBSONHandler   = Macros.handler[PicfitImage]
+  implicit val imageIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.memo.PicfitImage.Id] = stringAnyValHandler[PicfitImage.Id](_.value, PicfitImage.Id.apply)
+  implicit val imageBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.memo.PicfitImage]   = Macros.handler[PicfitImage]
 }
 
 final class PicfitApi(coll: Coll, val url: PicfitUrl, ws: StandaloneWSClient, config: PicfitConfig)(implicit

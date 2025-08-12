@@ -118,10 +118,10 @@ object Chat {
   import reactivemongo.api.bson.BSONDocument
   import Line.{ lineBSONHandler, userLineBSONHandler }
 
-  implicit val chatIdIso         = lila.common.Iso.string[Id](Id.apply, _.value)
-  implicit val chatIdBSONHandler = lila.db.BSON.stringIsoHandler(chatIdIso)
+  implicit val chatIdIso: lila.common.Iso.StringIso[lila.chat.Chat.Id]         = lila.common.Iso.string[Id](Id.apply, _.value)
+  implicit val chatIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.chat.Chat.Id] = lila.db.BSON.stringIsoHandler(chatIdIso)
 
-  implicit val mixedChatBSONHandler = new BSON[MixedChat] {
+  implicit val mixedChatBSONHandler: lila.db.BSON[lila.chat.MixedChat] = new BSON[MixedChat] {
     def reads(r: BSON.Reader): MixedChat = {
       MixedChat(
         id = r.get[Id](id),
@@ -135,7 +135,7 @@ object Chat {
       )
   }
 
-  implicit val userChatBSONHandler = new BSON[UserChat] {
+  implicit val userChatBSONHandler: lila.db.BSON[lila.chat.UserChat] = new BSON[UserChat] {
     def reads(r: BSON.Reader): UserChat = {
       UserChat(
         id = r.get[Id](id),

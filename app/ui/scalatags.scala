@@ -119,7 +119,7 @@ trait ScalatagsTemplate
   def cssHeight = scalatags.Text.styles.height
 
   /* Convert play URLs to scalatags attributes with toString */
-  implicit val playCallAttr = genericAttr[play.api.mvc.Call]
+  implicit val playCallAttr: scalatags.Text.GenericAttr[play.api.mvc.Call] = genericAttr[play.api.mvc.Call]
 }
 
 object ScalatagsTemplate extends ScalatagsTemplate
@@ -129,15 +129,15 @@ trait ScalatagsExtensions {
 
   implicit def stringValueFrag(sv: StringValue): Frag = new StringFrag(sv.value)
 
-  implicit val stringValueAttr = new AttrValue[StringValue] {
+  implicit val stringValueAttr: scalatags.Text.all.AttrValue[lila.app.StringValue] = new AttrValue[StringValue] {
     def apply(t: scalatags.text.Builder, a: Attr, v: StringValue): Unit =
       t.setAttr(a.name, scalatags.text.Builder.GenericAttrValueSource(v.value))
   }
 
-  implicit val charAttr       = genericAttr[Char]
-  implicit val bigDecimalAttr = genericAttr[BigDecimal]
+  implicit val charAttr: scalatags.Text.GenericAttr[Char]       = genericAttr[Char]
+  implicit val bigDecimalAttr: scalatags.Text.GenericAttr[BigDecimal] = genericAttr[BigDecimal]
 
-  implicit val optionStringAttr = new AttrValue[Option[String]] {
+  implicit val optionStringAttr: scalatags.Text.all.AttrValue[Option[String]] = new AttrValue[Option[String]] {
     def apply(t: scalatags.text.Builder, a: Attr, v: Option[String]): Unit = {
       v foreach { s =>
         t.setAttr(a.name, scalatags.text.Builder.GenericAttrValueSource(s))
@@ -146,7 +146,7 @@ trait ScalatagsExtensions {
   }
 
   /* for class maps such as List("foo" -> true, "active" -> isActive) */
-  implicit val classesAttr = new AttrValue[List[(String, Boolean)]] {
+  implicit val classesAttr: scalatags.Text.all.AttrValue[List[(String, Boolean)]] = new AttrValue[List[(String, Boolean)]] {
     def apply(t: scalatags.text.Builder, a: Attr, m: List[(String, Boolean)]): Unit = {
       val cls = m collect { case (s, true) => s } mkString " "
       if (cls.nonEmpty) t.setAttr(a.name, scalatags.text.Builder.GenericAttrValueSource(cls))

@@ -8,7 +8,7 @@ import alleycats.Zero
 trait TutorNumber[V] {
   val iso: Iso.DoubleIso[V]
   def double(v: V)            = iso to v
-  implicit val zeroValueCount = Zero(ValueCount[V](iso from 0, 0))
+  implicit val zeroValueCount: alleycats.Zero[lila.tutor.ValueCount[V]] = Zero(ValueCount[V](iso from 0, 0))
   def grade(a: V, b: V): Grade
   def mean(vs: Iterable[ValueCount[V]]): ValueCount[V] =
     vs.foldLeft((0d, 0)) { case ((sum, total), ValueCount(value, count)) =>
@@ -35,19 +35,19 @@ trait TutorNumber[V] {
 
 object TutorNumber {
 
-  implicit val goodPercentIsTutorNumber = new TutorNumber[GoodPercent] {
+  implicit val goodPercentIsTutorNumber: lila.tutor.TutorNumber[lila.tutor.GoodPercent] = new TutorNumber[GoodPercent] {
     val iso                                   = Iso.double[GoodPercent](GoodPercent.apply, _.value)
     def grade(a: GoodPercent, b: GoodPercent) = Grade.percent(a, b)
   }
-  implicit val accuracyIsTutorNumber = new TutorNumber[AccuracyPercent] {
+  implicit val accuracyIsTutorNumber: lila.tutor.TutorNumber[lila.analyse.AccuracyPercent] = new TutorNumber[AccuracyPercent] {
     val iso = Iso.double[AccuracyPercent](AccuracyPercent.apply, _.value)
     def grade(a: AccuracyPercent, b: AccuracyPercent) = Grade.percent(a, b)
   }
-  implicit val ratingIsTutorNumber = new TutorNumber[Rating] {
+  implicit val ratingIsTutorNumber: lila.tutor.TutorNumber[lila.tutor.Rating] = new TutorNumber[Rating] {
     val iso                                  = Iso.double[Rating](Rating.apply, _.value)
     override def grade(a: Rating, b: Rating) = Grade((a.value - b.value) / 150)
   }
-  implicit val clockPercentIsTutorNumber = new TutorNumber[ClockPercent] {
+  implicit val clockPercentIsTutorNumber: lila.tutor.TutorNumber[lila.insight.ClockPercent] = new TutorNumber[ClockPercent] {
     val iso                                     = Iso.double[ClockPercent](ClockPercent.fromPercent, _.value)
     def grade(a: ClockPercent, b: ClockPercent) = Grade.percent(a, b)
   }

@@ -6,14 +6,14 @@ import reactivemongo.api.bson._
 private[clas] object BsonHandlers {
 
   import Clas.Recorded
-  implicit val recordedBSONHandler = Macros.handler[Recorded]
+  implicit val recordedBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.clas.Clas.Recorded] = Macros.handler[Recorded]
 
-  implicit val clasIdBSONHandler = stringAnyValHandler[Clas.Id](_.value, Clas.Id.apply)
-  implicit val clasBSONHandler   = Macros.handler[Clas]
+  implicit val clasIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.clas.Clas.Id] = stringAnyValHandler[Clas.Id](_.value, Clas.Id.apply)
+  implicit val clasBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.clas.Clas]   = Macros.handler[Clas]
 
-  implicit val studentIdBSONHandler = stringAnyValHandler[Student.Id](_.value, Student.Id.apply)
-  implicit val studentBSONHandler   = Macros.handler[Student]
+  implicit val studentIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.clas.Student.Id] = stringAnyValHandler[Student.Id](_.value, Student.Id.apply)
+  implicit val studentBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.clas.Student]   = Macros.handler[Student]
 
-  implicit val inviteIdBSONHandler = stringAnyValHandler[ClasInvite.Id](_.value, ClasInvite.Id.apply)
-  implicit val inviteBSONHandler   = Macros.handler[ClasInvite]
+  implicit val inviteIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.clas.ClasInvite.Id] = stringAnyValHandler[ClasInvite.Id](_.value, ClasInvite.Id.apply)
+  implicit val inviteBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.clas.ClasInvite]   = Macros.handler[ClasInvite]
 }

@@ -89,7 +89,7 @@ object AiConfig extends BaseConfig {
   import lila.db.BSON
   import lila.db.dsl._
 
-  implicit private[setup] val aiConfigBSONHandler = new BSON[AiConfig] {
+  implicit private[setup] val aiConfigBSONHandler: lila.db.BSON[lila.setup.AiConfig] = new BSON[AiConfig] {
 
     def reads(r: BSON.Reader): AiConfig =
       AiConfig(

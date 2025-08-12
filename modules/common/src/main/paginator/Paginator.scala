@@ -76,7 +76,7 @@ object Paginator {
 
   def empty[A]: Paginator[A] = new Paginator(0, MaxPerPage(0), Nil, 0)
 
-  implicit def zero[A] = Zero(empty[A])
+  implicit def zero[A]: alleycats.Zero[lila.common.paginator.Paginator[A]] = Zero(empty[A])
 
   def fromResults[A](
       currentPageResults: Seq[A],

@@ -18,7 +18,7 @@ final class DetectLanguage(
 
   import DetectLanguage.Detection
 
-  implicit private val DetectionReads = Json.reads[Detection]
+  implicit private val DetectionReads: play.api.libs.json.Reads[lila.forum.DetectLanguage.Detection] = Json.reads[Detection]
 
   private val messageMaxLength = 2000
 
@@ -53,7 +53,7 @@ final class DetectLanguage(
 object DetectLanguage {
 
   final class Config(val url: String, val key: Secret)
-  implicit val configLoader = AutoConfig.loader[Config]
+  implicit val configLoader: play.api.ConfigLoader[lila.forum.DetectLanguage.Config] = AutoConfig.loader[Config]
 
   final private case class Detection(
       language: String,

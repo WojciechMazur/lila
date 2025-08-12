@@ -6,19 +6,19 @@ import lila.db.dsl._
 
 private[coach] object BsonHandlers {
 
-  implicit val CoachIdBSONHandler     = stringAnyValHandler[Coach.Id](_.value, Coach.Id.apply)
-  implicit val CoachListedBSONHandler = booleanAnyValHandler[Coach.Listed](_.value, Coach.Listed.apply)
-  implicit val CoachAvailableBSONHandler =
+  implicit val CoachIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.coach.Coach.Id]     = stringAnyValHandler[Coach.Id](_.value, Coach.Id.apply)
+  implicit val CoachListedBSONHandler: reactivemongo.api.bson.BSONHandler[lila.coach.Coach.Listed] = booleanAnyValHandler[Coach.Listed](_.value, Coach.Listed.apply)
+  implicit val CoachAvailableBSONHandler: reactivemongo.api.bson.BSONHandler[lila.coach.Coach.Available] =
     booleanAnyValHandler[Coach.Available](_.value, Coach.Available.apply)
 
-  implicit val CoachProfileRichTextBSONHandler =
+  implicit val CoachProfileRichTextBSONHandler: reactivemongo.api.bson.BSONHandler[lila.coach.CoachProfile.RichText] =
     stringAnyValHandler[CoachProfile.RichText](_.value, CoachProfile.RichText.apply)
-  implicit val CoachProfileBSONHandler = Macros.handler[CoachProfile]
+  implicit val CoachProfileBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.coach.CoachProfile] = Macros.handler[CoachProfile]
 
   import Coach.User
-  implicit val CoachUserBSONHandler = Macros.handler[User]
+  implicit val CoachUserBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.coach.Coach.User] = Macros.handler[User]
 
-  implicit val CoachBSONHandler = Macros.handler[Coach]
+  implicit val CoachBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.coach.Coach] = Macros.handler[Coach]
 
-  implicit val CoachReviewBSONHandler = Macros.handler[CoachReview]
+  implicit val CoachReviewBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.coach.CoachReview] = Macros.handler[CoachReview]
 }

@@ -35,8 +35,8 @@ final class Env(
     scheduler: akka.actor.Scheduler
 ) {
 
-  implicit private val twitchLoader  = AutoConfig.loader[TwitchConfig]
-  implicit private val keywordLoader = strLoader(Stream.Keyword.apply)
+  implicit private val twitchLoader: play.api.ConfigLoader[lila.streamer.TwitchConfig]  = AutoConfig.loader[TwitchConfig]
+  implicit private val keywordLoader: play.api.ConfigLoader[lila.streamer.Stream.Keyword] = strLoader(Stream.Keyword.apply)
   private val config                 = appConfig.get[StreamerConfig]("streamer")(AutoConfig.loader)
 
   private lazy val streamerColl = db(config.streamerColl)

@@ -21,20 +21,20 @@ object BSONHandlers {
 
   import Chapter._
 
-  implicit val StudyIdBSONHandler     = stringIsoHandler(Study.idIso)
-  implicit val StudyNameBSONHandler   = stringIsoHandler(Study.nameIso)
-  implicit val ChapterIdBSONHandler   = stringIsoHandler(Chapter.idIso)
-  implicit val ChapterNameBSONHandler = stringIsoHandler(Chapter.nameIso)
-  implicit val StudyTopicBSONHandler  = stringIsoHandler(StudyTopic.topicIso)
-  implicit val StudyTopicsBSONHandler =
+  implicit val StudyIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.Id]     = stringIsoHandler(Study.idIso)
+  implicit val StudyNameBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.Name]   = stringIsoHandler(Study.nameIso)
+  implicit val ChapterIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Chapter.Id]   = stringIsoHandler(Chapter.idIso)
+  implicit val ChapterNameBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Chapter.Name] = stringIsoHandler(Chapter.nameIso)
+  implicit val StudyTopicBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.StudyTopic]  = stringIsoHandler(StudyTopic.topicIso)
+  implicit val StudyTopicsBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.StudyTopics] =
     implicitly[BSONHandler[List[StudyTopic]]].as[StudyTopics](StudyTopics.apply, _.value)
 
-  implicit private val PosBSONHandler = tryHandler[Pos](
+  implicit private val PosBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Pos] = tryHandler[Pos](
     { case BSONString(v) => Pos.fromKey(v) toTry s"No such pos: $v" },
     x => BSONString(x.key)
   )
 
-  implicit val ShapeBSONHandler = new BSON[Shape] {
+  implicit val ShapeBSONHandler: lila.db.BSON[lila.tree.Node.Shape]{def reads(r: lila.db.BSON.Reader): Product with lila.tree.Node.Shape with java.io.Serializable} = new BSON[Shape] {
     def reads(r: Reader) = {
       val brush = r str "b"
       r.getO[Pos]("p") map { pos =>
@@ -48,22 +48,22 @@ object BSONHandlers {
       }
   }
 
-  implicit val PromotableRoleHandler = tryHandler[PromotableRole](
+  implicit val PromotableRoleHandler: reactivemongo.api.bson.BSONHandler[chess.PromotableRole] = tryHandler[PromotableRole](
     { case BSONString(v) => v.headOption flatMap Role.allPromotableByForsyth.get toTry s"No such role: $v" },
     x => BSONString(x.forsyth.toString)
   )
 
-  implicit val RoleHandler = tryHandler[Role](
+  implicit val RoleHandler: reactivemongo.api.bson.BSONHandler[chess.Role] = tryHandler[Role](
     { case BSONString(v) => v.headOption flatMap Role.allByForsyth.get toTry s"No such role: $v" },
     x => BSONString(x.forsyth.toString)
   )
 
-  implicit val UciHandler = tryHandler[Uci](
+  implicit val UciHandler: reactivemongo.api.bson.BSONHandler[chess.format.Uci] = tryHandler[Uci](
     { case BSONString(v) => Uci(v) toTry s"Bad UCI: $v" },
     x => BSONString(x.uci)
   )
 
-  implicit val UciCharPairHandler = tryHandler[UciCharPair](
+  implicit val UciCharPairHandler: reactivemongo.api.bson.BSONHandler[chess.format.UciCharPair] = tryHandler[UciCharPair](
     { case BSONString(v) =>
       v.toArray match {
         case Array(a, b) => Success(UciCharPair(a, b))
@@ -74,16 +74,16 @@ object BSONHandlers {
   )
 
   import Study.IdName
-  implicit val StudyIdNameBSONHandler = Macros.handler[IdName]
+  implicit val StudyIdNameBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Study.IdName] = Macros.handler[IdName]
 
   import Uci.WithSan
 
   implicit val ShapesBSONHandler: BSONHandler[Shapes] =
     isoHandler[Shapes, List[Shape]]((s: Shapes) => s.value, Shapes(_))
 
-  implicit private val CommentIdBSONHandler   = stringAnyValHandler[Comment.Id](_.value, Comment.Id.apply)
-  implicit private val CommentTextBSONHandler = stringAnyValHandler[Comment.Text](_.value, Comment.Text.apply)
-  implicit val CommentAuthorBSONHandler = quickHandler[Comment.Author](
+  implicit private val CommentIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.tree.Node.Comment.Id]   = stringAnyValHandler[Comment.Id](_.value, Comment.Id.apply)
+  implicit private val CommentTextBSONHandler: reactivemongo.api.bson.BSONHandler[lila.tree.Node.Comment.Text] = stringAnyValHandler[Comment.Text](_.value, Comment.Text.apply)
+  implicit val CommentAuthorBSONHandler: reactivemongo.api.bson.BSONHandler[lila.tree.Node.Comment.Author] = quickHandler[Comment.Author](
     {
       case BSONString(lila.user.User.lichessId | "l") => Comment.Author.Lichess
       case BSONString(name)                           => Comment.Author.External(name)
@@ -103,12 +103,12 @@ object BSONHandlers {
       case Comment.Author.Unknown        => BSONString("")
     }
   )
-  implicit private val CommentBSONHandler = Macros.handler[Comment]
+  implicit private val CommentBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tree.Node.Comment] = Macros.handler[Comment]
 
   implicit val CommentsBSONHandler: BSONHandler[Comments] =
     isoHandler[Comments, List[Comment]]((s: Comments) => s.value, Comments(_))
 
-  implicit val GamebookBSONHandler = Macros.handler[Gamebook]
+  implicit val GamebookBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tree.Node.Gamebook] = Macros.handler[Gamebook]
 
   implicit private def CrazyDataBSONHandler: BSON[Crazyhouse.Data] =
     new BSON[Crazyhouse.Data] {
@@ -130,7 +130,7 @@ object BSONHandlers {
         )
     }
 
-  implicit val GlyphsBSONHandler = {
+  implicit val GlyphsBSONHandler: reactivemongo.api.bson.BSONHandler[chess.format.pgn.Glyphs] = {
     val intReader = collectionReader[List, Int]
     tryHandler[Glyphs](
       { case arr: Barr =>
@@ -142,7 +142,7 @@ object BSONHandlers {
     )
   }
 
-  implicit val EvalScoreBSONHandler = {
+  implicit val EvalScoreBSONHandler: reactivemongo.api.bson.BSONHandler[lila.tree.Eval.Score] = {
     val mateFactor = 1000000
     BSONIntegerHandler.as[Score](
       v =>
@@ -252,13 +252,13 @@ object BSONHandlers {
     )
   }
 
-  implicit val PathBSONHandler = BSONStringHandler.as[Path](Path.apply, _.toString)
-  implicit val VariantBSONHandler = tryHandler[Variant](
+  implicit val PathBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Path] = BSONStringHandler.as[Path](Path.apply, _.toString)
+  implicit val VariantBSONHandler: reactivemongo.api.bson.BSONHandler[chess.variant.Variant] = tryHandler[Variant](
     { case BSONInteger(v) => Variant(v) toTry s"No such variant: $v" },
     x => BSONInteger(x.id)
   )
 
-  implicit val PgnTagBSONHandler = tryHandler[Tag](
+  implicit val PgnTagBSONHandler: reactivemongo.api.bson.BSONHandler[chess.format.pgn.Tag] = tryHandler[Tag](
     { case BSONString(v) =>
       v.split(":", 2) match {
         case Array(name, value) => Success(Tag(name, value))
@@ -267,25 +267,25 @@ object BSONHandlers {
     },
     t => BSONString(s"${t.name}:${t.value}")
   )
-  implicit val tagsHandler = implicitly[BSONHandler[List[Tag]]].as[Tags](Tags.apply, _.value)
-  implicit private val ChapterSetupBSONHandler = Macros.handler[Chapter.Setup]
-  implicit val ChapterRelayBSONHandler         = Macros.handler[Chapter.Relay]
-  implicit val ChapterServerEvalBSONHandler    = Macros.handler[Chapter.ServerEval]
+  implicit val tagsHandler: reactivemongo.api.bson.BSONHandler[chess.format.pgn.Tags] = implicitly[BSONHandler[List[Tag]]].as[Tags](Tags.apply, _.value)
+  implicit private val ChapterSetupBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Chapter.Setup] = Macros.handler[Chapter.Setup]
+  implicit val ChapterRelayBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Chapter.Relay]         = Macros.handler[Chapter.Relay]
+  implicit val ChapterServerEvalBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Chapter.ServerEval]    = Macros.handler[Chapter.ServerEval]
   import Chapter.Ply
-  implicit val PlyBSONHandler     = intAnyValHandler[Ply](_.value, Ply.apply)
-  implicit val ChapterBSONHandler = Macros.handler[Chapter]
+  implicit val PlyBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Chapter.Ply]     = intAnyValHandler[Ply](_.value, Ply.apply)
+  implicit val ChapterBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Chapter] = Macros.handler[Chapter]
 
-  implicit val PositionRefBSONHandler = tryHandler[Position.Ref](
+  implicit val PositionRefBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Position.Ref] = tryHandler[Position.Ref](
     { case BSONString(v) => Position.Ref.decode(v) toTry s"Invalid position $v" },
     x => BSONString(x.encode)
   )
-  implicit val StudyMemberRoleBSONHandler = tryHandler[StudyMember.Role](
+  implicit val StudyMemberRoleBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.StudyMember.Role] = tryHandler[StudyMember.Role](
     { case BSONString(v) => StudyMember.Role.byId get v toTry s"Invalid role $v" },
     x => BSONString(x.id)
   )
   private case class DbMember(role: StudyMember.Role) extends AnyVal
-  implicit private val DbMemberBSONHandler = Macros.handler[DbMember]
-  implicit private[study] val StudyMemberBSONWriter = new BSONWriter[StudyMember] {
+  implicit private val DbMemberBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.BSONHandlers.DbMember] = Macros.handler[DbMember]
+  implicit private[study] val StudyMemberBSONWriter: reactivemongo.api.bson.BSONWriter[lila.study.StudyMember]{def writeTry(x: lila.study.StudyMember): scala.util.Try[reactivemongo.api.bson.BSONDocument]} = new BSONWriter[StudyMember] {
     def writeTry(x: StudyMember) = DbMemberBSONHandler writeTry DbMember(x.role)
   }
   implicit private[study] val MembersBSONHandler: BSONHandler[StudyMembers] =
@@ -297,12 +297,12 @@ object BSONHandlers {
       _.members.view.mapValues(m => DbMember(m.role)).toMap
     )
   import Study.Visibility
-  implicit private[study] val VisibilityHandler = tryHandler[Visibility](
+  implicit private[study] val VisibilityHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.Visibility] = tryHandler[Visibility](
     { case BSONString(v) => Visibility.byKey get v toTry s"Invalid visibility $v" },
     v => BSONString(v.key)
   )
   import Study.From
-  implicit private[study] val FromHandler = tryHandler[From](
+  implicit private[study] val FromHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.From] = tryHandler[From](
     { case BSONString(v) =>
       v.split(' ') match {
         case Array("scratch")   => Success(From.Scratch)
@@ -322,11 +322,11 @@ object BSONHandlers {
       })
   )
   import Settings.UserSelection
-  implicit private[study] val UserSelectionHandler = tryHandler[UserSelection](
+  implicit private[study] val UserSelectionHandler: reactivemongo.api.bson.BSONHandler[lila.study.Settings.UserSelection] = tryHandler[UserSelection](
     { case BSONString(v) => UserSelection.byKey get v toTry s"Invalid user selection $v" },
     x => BSONString(x.key)
   )
-  implicit val SettingsBSONHandler = new BSON[Settings] {
+  implicit val SettingsBSONHandler: lila.db.BSON[lila.study.Settings] = new BSON[Settings] {
     def reads(r: Reader) =
       Settings(
         computer = r.get[UserSelection]("computer"),
@@ -342,14 +342,14 @@ object BSONHandlers {
   }
 
   import Study.Likes
-  implicit val LikesBSONHandler = intAnyValHandler[Likes](_.value, Likes.apply)
+  implicit val LikesBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.Likes] = intAnyValHandler[Likes](_.value, Likes.apply)
   import Study.Rank
-  implicit private[study] val RankBSONHandler = dateIsoHandler[Rank](Iso[DateTime, Rank](Rank.apply, _.value))
+  implicit private[study] val RankBSONHandler: reactivemongo.api.bson.BSONHandler[lila.study.Study.Rank] = dateIsoHandler[Rank](Iso[DateTime, Rank](Rank.apply, _.value))
 
   // implicit val StudyBSONHandler = BSON.LoggingHandler(logger)(Macros.handler[Study])
-  implicit val StudyBSONHandler = Macros.handler[Study]
+  implicit val StudyBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.study.Study] = Macros.handler[Study]
 
-  implicit val lightStudyBSONReader = new BSONDocumentReader[Study.LightStudy] {
+  implicit val lightStudyBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.study.Study.LightStudy]{def readDocument(doc: reactivemongo.api.bson.BSONDocument): scala.util.Success[lila.study.Study.LightStudy]} = new BSONDocumentReader[Study.LightStudy] {
     def readDocument(doc: BSONDocument) =
       Success(
         Study.LightStudy(
@@ -359,7 +359,7 @@ object BSONHandlers {
       )
   }
 
-  implicit val ChapterMetadataBSONReader = new BSONDocumentReader[Chapter.Metadata] {
+  implicit val ChapterMetadataBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.study.Chapter.Metadata] = new BSONDocumentReader[Chapter.Metadata] {
     def readDocument(doc: Bdoc) = for {
       id    <- doc.getAsTry[Chapter.Id]("_id")
       name  <- doc.getAsTry[Chapter.Name]("name")

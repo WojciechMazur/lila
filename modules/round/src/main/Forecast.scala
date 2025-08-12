@@ -56,9 +56,9 @@ object Forecast {
     def uciMove = Uci.Move(uci)
   }
 
-  implicit val forecastStepJsonFormat = Json.format[Step]
+  implicit val forecastStepJsonFormat: play.api.libs.json.OFormat[lila.round.Forecast.Step] = Json.format[Step]
 
-  implicit val forecastJsonWriter = Json.writes[Forecast]
+  implicit val forecastJsonWriter: play.api.libs.json.OWrites[lila.round.Forecast] = Json.writes[Forecast]
 
   case object OutOfSync extends lila.base.LilaException {
     val message = "Forecast out of sync"

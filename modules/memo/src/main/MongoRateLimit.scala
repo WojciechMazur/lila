@@ -25,7 +25,7 @@ final class MongoRateLimit[K](
   private lazy val monitor = lila.mon.security.rateLimit(s"mongo.$name")
 
   private case class Entry(_id: String, v: Int, e: DateTime)
-  implicit private val entryBSONHandler = Macros.handler[Entry]
+  implicit private val entryBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[MongoRateLimit.this.Entry] = Macros.handler[Entry]
 
   private def makeDbKey(k: K) = s"ratelimit:$name:${keyToString(k)}"
 

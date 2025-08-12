@@ -45,7 +45,7 @@ object Hcaptcha {
   ) {
     def public = HcaptchaPublicConfig(publicKey, enabled)
   }
-  implicit private[security] val configLoader = AutoConfig.loader[Config]
+  implicit private[security] val configLoader: play.api.ConfigLoader[lila.security.Hcaptcha.Config] = AutoConfig.loader[Config]
 }
 
 final class HcaptchaSkip(config: HcaptchaPublicConfig) extends Hcaptcha {
@@ -68,7 +68,7 @@ final class HcaptchaReal(
   import Hcaptcha.Result
 
   private case class GoodResponse(success: Boolean, hostname: String)
-  implicit private val goodReader = Json.reads[GoodResponse]
+  implicit private val goodReader: play.api.libs.json.Reads[HcaptchaReal.this.GoodResponse] = Json.reads[GoodResponse]
 
   private case class BadResponse(
       `error-codes`: List[String]
@@ -76,7 +76,7 @@ final class HcaptchaReal(
     def missingInput      = `error-codes` contains "missing-input-response"
     override def toString = `error-codes` mkString ","
   }
-  implicit private val badReader = Json.reads[BadResponse]
+  implicit private val badReader: play.api.libs.json.Reads[HcaptchaReal.this.BadResponse] = Json.reads[BadResponse]
 
   private object skip {
     private val memo = new lila.memo.HashCodeExpireSetMemo[IpAddress](24 hours)

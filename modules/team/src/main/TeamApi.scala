@@ -272,7 +272,7 @@ final class TeamApi(
     parseTagifyInput(json).map(kick(team, _, me))
 
   private case class TagifyUser(value: String)
-  implicit private val TagifyUserReads = Json.reads[TagifyUser]
+  implicit private val TagifyUserReads: play.api.libs.json.Reads[TeamApi.this.TagifyUser] = Json.reads[TagifyUser]
 
   private def parseTagifyInput(json: String) = Try {
     json.trim.nonEmpty ?? {

@@ -239,5 +239,5 @@ object PuzzleTheme {
 
   def findDynamic(key: String) = find(key).filterNot(t => staticThemes(t.key))
 
-  implicit val keyIso = lila.common.Iso.string[Key](Key.apply, _.value)
+  implicit val keyIso: lila.common.Iso.StringIso[lila.puzzle.PuzzleTheme.Key] = lila.common.Iso.string[Key](Key.apply, _.value)
 }

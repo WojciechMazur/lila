@@ -19,7 +19,7 @@ object PuzzlePath {
     def angle = PuzzleAngle.findOrMix(~parts.headOption)
   }
 
-  implicit val pathIdIso = lila.common.Iso.string[Id](Id.apply, _.value)
+  implicit val pathIdIso: lila.common.Iso.StringIso[lila.puzzle.PuzzlePath.Id] = lila.common.Iso.string[Id](Id.apply, _.value)
 }
 
 final private class PuzzlePathApi(colls: PuzzleColls)(implicit ec: ExecutionContext) {

@@ -18,7 +18,7 @@ object UserMark {
     m.key -> m
   }.toMap
   val bannable: Set[UserMark]  = Set(Boost, Engine, Troll, Alt)
-  implicit val markBsonHandler = stringAnyValHandler[UserMark](_.key, indexed.apply)
+  implicit val markBsonHandler: reactivemongo.api.bson.BSONHandler[lila.user.UserMark] = stringAnyValHandler[UserMark](_.key, indexed.apply)
 }
 
 case class UserMarks(value: List[UserMark]) extends AnyVal {
@@ -43,6 +43,6 @@ case class UserMarks(value: List[UserMark]) extends AnyVal {
 object UserMarks {
   val empty = UserMarks(Nil)
 
-  implicit val marksBsonHandler =
+  implicit val marksBsonHandler: reactivemongo.api.bson.BSONHandler[lila.user.UserMarks] =
     implicitly[BSONHandler[List[UserMark]]].as[UserMarks](UserMarks.apply, _.value.distinct)
 }

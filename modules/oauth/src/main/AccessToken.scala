@@ -54,10 +54,10 @@ object AccessToken {
     BSONFields.clientOrigin -> true
   )
 
-  implicit private[oauth] val idHandler     = stringAnyValHandler[Id](_.value, Id.apply)
-  implicit private[oauth] val bearerHandler = stringAnyValHandler[Bearer](_.secret, Bearer.apply)
+  implicit private[oauth] val idHandler: reactivemongo.api.bson.BSONHandler[lila.oauth.AccessToken.Id]     = stringAnyValHandler[Id](_.value, Id.apply)
+  implicit private[oauth] val bearerHandler: reactivemongo.api.bson.BSONHandler[lila.common.Bearer] = stringAnyValHandler[Bearer](_.secret, Bearer.apply)
 
-  implicit val ForAuthBSONReader = new BSONDocumentReader[ForAuth] {
+  implicit val ForAuthBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.oauth.AccessToken.ForAuth] = new BSONDocumentReader[ForAuth] {
     def readDocument(doc: BSONDocument) =
       for {
         userId <- doc.getAsTry[User.ID](BSONFields.userId)
@@ -66,7 +66,7 @@ object AccessToken {
       } yield ForAuth(userId, scopes, origin)
   }
 
-  implicit val AccessTokenBSONHandler = new BSON[AccessToken] {
+  implicit val AccessTokenBSONHandler: lila.db.BSON[lila.oauth.AccessToken] = new BSON[AccessToken] {
 
     import BSONFields._
 

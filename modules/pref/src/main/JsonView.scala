@@ -4,7 +4,7 @@ import play.api.libs.json._
 
 object JsonView {
 
-  implicit val prefJsonWriter = OWrites[Pref] { p =>
+  implicit val prefJsonWriter: play.api.libs.json.OWrites[lila.pref.Pref] = OWrites[Pref] { p =>
     Json.obj(
       "dark"             -> (p.bg != Pref.Bg.LIGHT),
       "transp"           -> (p.bg == Pref.Bg.TRANSPARENT),

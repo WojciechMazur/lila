@@ -27,10 +27,10 @@ abstract private[controllers] class LilaController(val env: Env)
     with ResponseWriter {
 
   def controllerComponents      = env.controllerComponents
-  implicit def executionContext = env.executionContext
-  implicit def scheduler        = env.scheduler
+  implicit def executionContext: scala.concurrent.ExecutionContext = env.executionContext
+  implicit def scheduler: akka.actor.Scheduler        = env.scheduler
 
-  implicit protected val LilaResultZero = Zero[Result](Results.NotFound)
+  implicit protected val LilaResultZero: alleycats.Zero[play.api.mvc.Result] = Zero[Result](Results.NotFound)
 
   implicit final protected class LilaResult(result: Result) {
     def fuccess                           = scala.concurrent.Future successful result
@@ -55,7 +55,7 @@ abstract private[controllers] class LilaController(val env: Env)
 
   implicit protected def LilaFragToResult(frag: Frag): Result = Ok(frag)
 
-  implicit protected def makeApiVersion(v: Int) = ApiVersion(v)
+  implicit protected def makeApiVersion(v: Int): lila.common.ApiVersion = ApiVersion(v)
 
   implicit protected lazy val formBinding: FormBinding = parse.formBinding(parse.DefaultMaxTextLength)
 
@@ -74,10 +74,10 @@ abstract private[controllers] class LilaController(val env: Env)
       api = _ => fuccess(jsonOkResult)
     )
 
-  implicit def ctxLang(implicit ctx: Context)         = ctx.lang
-  implicit def ctxReq(implicit ctx: Context)          = ctx.req
-  implicit def reqConfig(implicit req: RequestHeader) = ui.EmbedConfig(req)
-  implicit def netDomain                              = env.net.domain
+  implicit def ctxLang(implicit ctx: Context): play.api.i18n.Lang         = ctx.lang
+  implicit def ctxReq(implicit ctx: Context): play.api.mvc.RequestHeader          = ctx.req
+  implicit def reqConfig(implicit req: RequestHeader): lila.app.ui.EmbedConfig = ui.EmbedConfig(req)
+  implicit def netDomain: lila.common.config.NetDomain                              = env.net.domain
   def reqLang(implicit req: RequestHeader)            = I18nLangPicker(req)
 
   protected def Open(f: Context => Fu[Result]): Action[Unit] =

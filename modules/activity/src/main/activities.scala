@@ -19,39 +19,39 @@ object activities {
       )
     def hasNonCorres = value.exists(_._1 != PerfType.Correspondence)
   }
-  implicit val GamesZero = Zero(Games(Map.empty))
+  implicit val GamesZero: alleycats.Zero[lila.activity.activities.Games] = Zero(Games(Map.empty))
 
   case class ForumPosts(value: List[ForumPostId]) extends AnyVal {
     def +(postId: ForumPostId) = ForumPosts(postId :: value)
   }
   case class ForumPostId(value: String) extends AnyVal
-  implicit val ForumPostsZero = Zero(ForumPosts(Nil))
+  implicit val ForumPostsZero: alleycats.Zero[lila.activity.activities.ForumPosts] = Zero(ForumPosts(Nil))
 
   case class UblogPosts(value: List[UblogPostId]) extends AnyVal {
     def +(postId: UblogPostId) = UblogPosts(postId :: value)
   }
   case class UblogPostId(value: String) extends AnyVal
-  implicit val UblogPostsZero = Zero(UblogPosts(Nil))
+  implicit val UblogPostsZero: alleycats.Zero[lila.activity.activities.UblogPosts] = Zero(UblogPosts(Nil))
 
   case class Puzzles(score: Score) {
     def +(s: Score) = Puzzles(score = score add s)
   }
-  implicit val PuzzlesZero = Zero(Puzzles(ScoreZero.zero))
+  implicit val PuzzlesZero: alleycats.Zero[lila.activity.activities.Puzzles] = Zero(Puzzles(ScoreZero.zero))
 
   case class Storm(runs: Int, score: Int) {
     def +(s: Int) = Storm(runs = runs + 1, score = score atLeast s)
   }
-  implicit val StormZero = Zero(Storm(0, 0))
+  implicit val StormZero: alleycats.Zero[lila.activity.activities.Storm] = Zero(Storm(0, 0))
 
   case class Racer(runs: Int, score: Int) {
     def +(s: Int) = Racer(runs = runs + 1, score = score atLeast s)
   }
-  implicit val RacerZero = Zero(Racer(0, 0))
+  implicit val RacerZero: alleycats.Zero[lila.activity.activities.Racer] = Zero(Racer(0, 0))
 
   case class Streak(runs: Int, score: Int) {
     def +(s: Int) = Streak(runs = runs + 1, score = score atLeast s)
   }
-  implicit val StreakZero = Zero(Streak(0, 0))
+  implicit val StreakZero: alleycats.Zero[lila.activity.activities.Streak] = Zero(Streak(0, 0))
 
   case class Learn(value: Map[Learn.Stage, Int]) {
     def +(stage: Learn.Stage) =
@@ -62,7 +62,7 @@ object activities {
   object Learn {
     case class Stage(value: String) extends AnyVal
   }
-  implicit val LearnZero = Zero(Learn(Map.empty))
+  implicit val LearnZero: alleycats.Zero[lila.activity.activities.Learn] = Zero(Learn(Map.empty))
 
   case class Practice(value: Map[Study.Id, Int]) {
     def +(studyId: Study.Id) =
@@ -70,13 +70,13 @@ object activities {
         value = value + (studyId -> value.get(studyId).fold(1)(1 +))
       )
   }
-  implicit val PracticeZero = Zero(Practice(Map.empty))
+  implicit val PracticeZero: alleycats.Zero[lila.activity.activities.Practice] = Zero(Practice(Map.empty))
 
   case class SimulId(value: String) extends AnyVal
   case class Simuls(value: List[SimulId]) extends AnyVal {
     def +(s: SimulId) = copy(value = s :: value)
   }
-  implicit val SimulsZero = Zero(Simuls(Nil))
+  implicit val SimulsZero: alleycats.Zero[lila.activity.activities.Simuls] = Zero(Simuls(Nil))
 
   case class Corres(moves: Int, movesIn: List[GameId], end: List[GameId]) {
     def add(gameId: GameId, moved: Boolean, ended: Boolean) =
@@ -86,7 +86,7 @@ object activities {
         end = if (ended) (gameId :: end).take(maxSubEntries) else end
       )
   }
-  implicit val CorresZero = Zero(Corres(0, Nil, Nil))
+  implicit val CorresZero: alleycats.Zero[lila.activity.activities.Corres] = Zero(Corres(0, Nil, Nil))
 
   case class Patron(months: Int) extends AnyVal
   case class FollowList(ids: List[User.ID], nb: Option[Int]) {
@@ -102,8 +102,8 @@ object activities {
       }
     def isEmpty = ids.isEmpty
   }
-  implicit val FollowListZero = Zero(FollowList(Nil, None))
-  implicit val FollowsZero    = Zero(Follows(None, None))
+  implicit val FollowListZero: alleycats.Zero[lila.activity.activities.FollowList] = Zero(FollowList(Nil, None))
+  implicit val FollowsZero: alleycats.Zero[lila.activity.activities.Follows]    = Zero(Follows(None, None))
 
   case class Follows(in: Option[FollowList], out: Option[FollowList]) {
     def addIn(id: User.ID)  = copy(in = Some(~in + id))
@@ -115,16 +115,16 @@ object activities {
   case class Studies(value: List[Study.Id]) extends AnyVal {
     def +(s: Study.Id) = copy(value = (s :: value) take maxSubEntries)
   }
-  implicit val StudiesZero = Zero(Studies(Nil))
+  implicit val StudiesZero: alleycats.Zero[lila.activity.activities.Studies] = Zero(Studies(Nil))
 
   case class Teams(value: List[String]) extends AnyVal {
     def +(s: String) = copy(value = (s :: value).distinct take maxSubEntries)
   }
-  implicit val TeamsZero = Zero(Teams(Nil))
+  implicit val TeamsZero: alleycats.Zero[lila.activity.activities.Teams] = Zero(Teams(Nil))
 
   case class SwissRank(id: Swiss.Id, rank: Int)
   case class Swisses(value: List[SwissRank]) extends AnyVal {
     def +(s: SwissRank) = copy(value = (s :: value) take maxSubEntries)
   }
-  implicit val SwissesZero = Zero(Swisses(Nil))
+  implicit val SwissesZero: alleycats.Zero[lila.activity.activities.Swisses] = Zero(Swisses(Nil))
 }

@@ -24,7 +24,7 @@ object AggregationClusters {
     doc.get("_id") flatMap reader.readOpt
 
   private case class StackEntry(metric: BSONValue, v: BSONNumberLike)
-  implicit private val StackEntryBSONReader = Macros.reader[StackEntry]
+  implicit private val StackEntryBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.insight.AggregationClusters.StackEntry] = Macros.reader[StackEntry]
 
   private def stacked[X](question: Question[X], aggDocs: List[Bdoc]): List[Cluster[X]] =
     for {

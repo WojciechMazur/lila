@@ -1,6 +1,7 @@
 package lila.security
 
 import org.joda.time.DateTime
+import org.uaparser.scala.Parser
 import play.api.mvc.RequestHeader
 import play.api.data.Form
 
@@ -64,13 +65,13 @@ case class UserAgent(value: String) {
     else if (value contains "Mobile") Client.Mob
     else Client.PC
 
-  def parse = org.uaparser.scala.Parser.default.parse(value)
+  def parse = Parser.default.parse(value)
 }
 
 object UserAgent {
 
-  implicit val userAgentIso     = Iso.string[UserAgent](UserAgent.apply, _.value)
-  implicit val userAgentHandler = lila.db.BSON.isoHandler[UserAgent, String](userAgentIso)
+  implicit val userAgentIso: lila.common.Iso.StringIso[lila.security.UserAgent]     = Iso.string[UserAgent](UserAgent.apply, _.value)
+  implicit val userAgentHandler: reactivemongo.api.bson.BSONHandler[lila.security.UserAgent] = lila.db.BSON.isoHandler[UserAgent, String](userAgentIso)
 
   sealed trait Client
   object Client {

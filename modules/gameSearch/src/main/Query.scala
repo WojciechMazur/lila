@@ -58,9 +58,9 @@ object Query {
   import lila.i18n.{ I18nKeys => trans }
 
   import Range.rangeJsonWriter
-  implicit private val sortingJsonWriter  = Json.writes[Sorting]
-  implicit private val clockingJsonWriter = Json.writes[Clocking]
-  implicit val jsonWriter                 = Json.writes[Query]
+  implicit private val sortingJsonWriter: play.api.libs.json.OWrites[lila.gameSearch.Sorting]  = Json.writes[Sorting]
+  implicit private val clockingJsonWriter: play.api.libs.json.OWrites[lila.gameSearch.Clocking] = Json.writes[Clocking]
+  implicit val jsonWriter: play.api.libs.json.OWrites[lila.gameSearch.Query]                 = Json.writes[Query]
 
   def durations(implicit lang: Lang): List[(Int, String)] =
     ((30, trans.nbSeconds.pluralSameTxt(30)) ::

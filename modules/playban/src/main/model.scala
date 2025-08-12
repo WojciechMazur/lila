@@ -81,7 +81,7 @@ case class TempBan(date: DateTime, mins: Int) {
 
 object TempBan {
 
-  implicit val tempbanWrites = Json.writes[TempBan]
+  implicit val tempbanWrites: play.api.libs.json.OWrites[lila.playban.TempBan] = Json.writes[TempBan]
 
   private def make(minutes: Int) =
     TempBan(

@@ -33,48 +33,48 @@ private object SecurityConfig {
       @ConfigName("print_ban") printBan: CollName,
       firewall: CollName
   )
-  implicit val collectionLoader = AutoConfig.loader[Collection]
+  implicit val collectionLoader: play.api.ConfigLoader[lila.security.SecurityConfig.Collection] = AutoConfig.loader[Collection]
 
   case class EmailConfirm(
       enabled: Boolean,
       secret: Secret,
       cookie: String
   )
-  implicit val emailConfirmLoader = AutoConfig.loader[EmailConfirm]
+  implicit val emailConfirmLoader: play.api.ConfigLoader[lila.security.SecurityConfig.EmailConfirm] = AutoConfig.loader[EmailConfirm]
 
   case class Tor(
       @ConfigName("enabled") enabled: Boolean,
       @ConfigName("provider_url") providerUrl: String,
       @ConfigName("refresh_delay") refreshDelay: FiniteDuration
   )
-  implicit val torLoader = AutoConfig.loader[Tor]
+  implicit val torLoader: play.api.ConfigLoader[lila.security.SecurityConfig.Tor] = AutoConfig.loader[Tor]
 
   case class DisposableEmail(
       @ConfigName("enabled") enabled: Boolean,
       @ConfigName("provider_url") providerUrl: String,
       @ConfigName("refresh_delay") refreshDelay: FiniteDuration
   )
-  implicit val disposableLoader = AutoConfig.loader[DisposableEmail]
+  implicit val disposableLoader: play.api.ConfigLoader[lila.security.SecurityConfig.DisposableEmail] = AutoConfig.loader[DisposableEmail]
 
   case class DnsApi(
       url: String,
       timeout: FiniteDuration
   )
-  implicit val dnsLoader = AutoConfig.loader[DnsApi]
+  implicit val dnsLoader: play.api.ConfigLoader[lila.security.SecurityConfig.DnsApi] = AutoConfig.loader[DnsApi]
 
   case class CheckMail(
       url: String,
       key: Secret
   )
-  implicit val checkMailLoader = AutoConfig.loader[CheckMail]
+  implicit val checkMailLoader: play.api.ConfigLoader[lila.security.SecurityConfig.CheckMail] = AutoConfig.loader[CheckMail]
 
   case class Ip2Proxy(
       enabled: Boolean,
       url: String
   )
-  implicit val ip2ProxyLoader = AutoConfig.loader[Ip2Proxy]
+  implicit val ip2ProxyLoader: play.api.ConfigLoader[lila.security.SecurityConfig.Ip2Proxy] = AutoConfig.loader[Ip2Proxy]
 
-  implicit val lameNameCheckLoader = boolLoader(LameNameCheck.apply)
+  implicit val lameNameCheckLoader: play.api.ConfigLoader[lila.security.LameNameCheck] = boolLoader(LameNameCheck.apply)
 
-  implicit val loader = AutoConfig.loader[SecurityConfig]
+  implicit val loader: play.api.ConfigLoader[lila.security.SecurityConfig] = AutoConfig.loader[SecurityConfig]
 }

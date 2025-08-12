@@ -23,7 +23,7 @@ final private class PoolActor(
 
   var nextWave: Cancellable = _
 
-  implicit def ec = context.dispatcher
+  implicit def ec: scala.concurrent.ExecutionContextExecutor = context.dispatcher
 
   def scheduleWave() =
     nextWave = context.system.scheduler.scheduleOnce(

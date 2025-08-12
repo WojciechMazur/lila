@@ -27,10 +27,10 @@ final class TrophyApi(
     )
   }
 
-  implicit private val trophyKindStringBSONHandler =
+  implicit private val trophyKindStringBSONHandler: reactivemongo.api.bson.BSONHandler[lila.user.TrophyKind] =
     BSONStringHandler.as[TrophyKind](kindCache.sync, _._id)
 
-  implicit private val trophyBSONHandler = Macros.handler[Trophy]
+  implicit private val trophyBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.Trophy] = Macros.handler[Trophy]
 
   def findByUser(user: User, max: Int = 50): Fu[List[Trophy]] =
     coll.list[Trophy]($doc("user" -> user.id), max).map(_.filter(_.kind != TrophyKind.Unknown))

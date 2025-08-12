@@ -14,7 +14,7 @@ object BSONHandlers {
   implicit private val chapterNbMovesHandler: BSONHandler[ChapterNbMoves] =
     typedMapHandler[Chapter.Id, NbMoves](Chapter.idIso)
 
-  implicit val practiceProgressIdHandler =
+  implicit val practiceProgressIdHandler: reactivemongo.api.bson.BSONHandler[lila.practice.PracticeProgress.Id] =
     stringAnyValHandler[PracticeProgress.Id](_.value, PracticeProgress.Id.apply)
-  implicit val practiceProgressHandler = Macros.handler[PracticeProgress]
+  implicit val practiceProgressHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.practice.PracticeProgress] = Macros.handler[PracticeProgress]
 }

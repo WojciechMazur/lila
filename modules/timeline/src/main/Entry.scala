@@ -59,21 +59,21 @@ object Entry {
   }
 
   object atomBsonHandlers {
-    implicit val followHandler        = Macros.handler[Follow]
-    implicit val teamJoinHandler      = Macros.handler[TeamJoin]
-    implicit val teamCreateHandler    = Macros.handler[TeamCreate]
-    implicit val forumPostHandler     = Macros.handler[ForumPost]
-    implicit val ublogPostHandler     = Macros.handler[UblogPost]
-    implicit val tourJoinHandler      = Macros.handler[TourJoin]
-    implicit val gameEndHandler       = Macros.handler[GameEnd]
-    implicit val simulCreateHandler   = Macros.handler[SimulCreate]
-    implicit val simulJoinHandler     = Macros.handler[SimulJoin]
-    implicit val studyLikeHandler     = Macros.handler[StudyLike]
-    implicit val planStartHandler     = Macros.handler[PlanStart]
-    implicit val planRenewHandler     = Macros.handler[PlanRenew]
-    implicit val blogPostHandler      = Macros.handler[BlogPost]
-    implicit val ublogPostLikeHandler = Macros.handler[UblogPostLike]
-    implicit val streamStartHandler   = Macros.handler[StreamStart]
+    implicit val followHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.Follow]        = Macros.handler[Follow]
+    implicit val teamJoinHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.TeamJoin]      = Macros.handler[TeamJoin]
+    implicit val teamCreateHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.TeamCreate]    = Macros.handler[TeamCreate]
+    implicit val forumPostHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.ForumPost]     = Macros.handler[ForumPost]
+    implicit val ublogPostHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.UblogPost]     = Macros.handler[UblogPost]
+    implicit val tourJoinHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.TourJoin]      = Macros.handler[TourJoin]
+    implicit val gameEndHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.GameEnd]       = Macros.handler[GameEnd]
+    implicit val simulCreateHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.SimulCreate]   = Macros.handler[SimulCreate]
+    implicit val simulJoinHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.SimulJoin]     = Macros.handler[SimulJoin]
+    implicit val studyLikeHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.StudyLike]     = Macros.handler[StudyLike]
+    implicit val planStartHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.PlanStart]     = Macros.handler[PlanStart]
+    implicit val planRenewHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.PlanRenew]     = Macros.handler[PlanRenew]
+    implicit val blogPostHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.BlogPost]      = Macros.handler[BlogPost]
+    implicit val ublogPostLikeHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.UblogPostLike] = Macros.handler[UblogPostLike]
+    implicit val streamStartHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.hub.actorApi.timeline.StreamStart]   = Macros.handler[StreamStart]
 
     val handlers = Map(
       "follow"          -> followHandler,
@@ -110,7 +110,7 @@ object Entry {
     val blogPostWrite      = Json.writes[BlogPost]
     val ublogPostLikeWrite = Json.writes[UblogPostLike]
     val streamStartWrite   = Json.writes[StreamStart]
-    implicit val atomWrite = Writes[Atom] {
+    implicit val atomWrite: play.api.libs.json.Writes[lila.hub.actorApi.timeline.Atom] = Writes[Atom] {
       case d: Follow        => followWrite writes d
       case d: TeamJoin      => teamJoinWrite writes d
       case d: TeamCreate    => teamCreateWrite writes d
@@ -129,9 +129,9 @@ object Entry {
     }
   }
 
-  implicit val EntryBSONHandler = Macros.handler[Entry]
+  implicit val EntryBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.timeline.Entry] = Macros.handler[Entry]
 
-  implicit val entryWrites = OWrites[Entry] { e =>
+  implicit val entryWrites: play.api.libs.json.OWrites[lila.timeline.Entry] = OWrites[Entry] { e =>
     import atomJsonWrite._
     Json.obj(
       "type" -> e.typ,

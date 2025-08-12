@@ -18,10 +18,10 @@ final private[video] class Youtube(
 
   import Youtube._
 
-  implicit private val readSnippet        = Json.reads[Snippet]
-  implicit private val readStatistics     = Json.reads[Statistics]
-  implicit private val readContentDetails = Json.reads[ContentDetails]
-  implicit private val readEntry          = Json.reads[Entry]
+  implicit private val readSnippet: play.api.libs.json.Reads[lila.video.Youtube.Snippet]        = Json.reads[Snippet]
+  implicit private val readStatistics: play.api.libs.json.Reads[lila.video.Youtube.Statistics]     = Json.reads[Statistics]
+  implicit private val readContentDetails: play.api.libs.json.Reads[lila.video.Youtube.ContentDetails] = Json.reads[ContentDetails]
+  implicit private val readEntry: play.api.libs.json.Reads[lila.video.Youtube.Entry]          = Json.reads[Entry]
   implicit private val readEntries: Reads[Seq[Entry]] =
     (__ \ "items").read(Reads seq readEntry)
 

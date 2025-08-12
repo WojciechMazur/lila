@@ -13,42 +13,42 @@ import lila.rating.PerfType
 
 object BSONHandlers {
 
-  implicit val RoleBSONHandler = tryHandler[Role](
+  implicit val RoleBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Role] = tryHandler[Role](
     { case BSONString(v) => Role.allByForsyth get v.head toTry s"Invalid role $v" },
     e => BSONString(e.forsyth.toString)
   )
-  implicit val RelativeStrengthBSONHandler = valueMapHandler(RelativeStrength.byId)(_.id)
-  implicit val ResultBSONHandler           = valueMapHandler(Result.byId)(_.id)
-  implicit val PhaseBSONHandler            = valueMapHandler(Phase.byId)(_.id)
-  implicit val TerminationBSONHandler      = valueMapHandler(Termination.byId)(_.id)
-  implicit val MovetimeRangeBSONHandler    = valueMapHandler(MovetimeRange.byId)(_.id)
-  implicit val CastlingBSONHandler         = valueMapHandler(Castling.byId)(_.id)
-  implicit val MaterialRangeBSONHandler    = valueMapHandler(MaterialRange.byId)(_.id)
-  implicit val EvalRangeBSONHandler        = valueMapHandler(EvalRange.byId)(_.id)
-  implicit val WinPercentRangeReader       = valueMapHandler(WinPercentRange.byPercent)(_.bottom.toInt)
-  implicit val AccuracyPercentRangeReader  = valueMapHandler(AccuracyPercentRange.byPercent)(_.bottom.toInt)
-  implicit val ClockPercentRangeReader     = valueMapHandler(ClockPercentRange.byPercent)(_.bottom.toInt)
-  implicit val QueenTradeBSONHandler       = BSONBooleanHandler.as[QueenTrade](QueenTrade.apply, _.id)
-  implicit val CplRangeBSONHandler         = valueMapHandler(CplRange.byId)(_.cpl)
+  implicit val RelativeStrengthBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.RelativeStrength] = valueMapHandler(RelativeStrength.byId)(_.id)
+  implicit val ResultBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Result]           = valueMapHandler(Result.byId)(_.id)
+  implicit val PhaseBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Phase]            = valueMapHandler(Phase.byId)(_.id)
+  implicit val TerminationBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Termination]      = valueMapHandler(Termination.byId)(_.id)
+  implicit val MovetimeRangeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.MovetimeRange]    = valueMapHandler(MovetimeRange.byId)(_.id)
+  implicit val CastlingBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Castling]         = valueMapHandler(Castling.byId)(_.id)
+  implicit val MaterialRangeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.MaterialRange]    = valueMapHandler(MaterialRange.byId)(_.id)
+  implicit val EvalRangeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.EvalRange]        = valueMapHandler(EvalRange.byId)(_.id)
+  implicit val WinPercentRangeReader: reactivemongo.api.bson.BSONHandler[lila.insight.WinPercentRange]       = valueMapHandler(WinPercentRange.byPercent)(_.bottom.toInt)
+  implicit val AccuracyPercentRangeReader: reactivemongo.api.bson.BSONHandler[lila.insight.AccuracyPercentRange]  = valueMapHandler(AccuracyPercentRange.byPercent)(_.bottom.toInt)
+  implicit val ClockPercentRangeReader: reactivemongo.api.bson.BSONHandler[lila.insight.ClockPercentRange]     = valueMapHandler(ClockPercentRange.byPercent)(_.bottom.toInt)
+  implicit val QueenTradeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.QueenTrade]       = BSONBooleanHandler.as[QueenTrade](QueenTrade.apply, _.id)
+  implicit val CplRangeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.CplRange]         = valueMapHandler(CplRange.byId)(_.cpl)
 
   private val BSONBooleanNullHandler = quickHandler[Boolean](
     { case BSONBoolean(v) => v; case BSONNull => false },
     v => if (v) BSONBoolean(true) else BSONNull
   )
 
-  implicit val BlurBSONHandler = BSONBooleanNullHandler.as[Blur](Blur.apply, _.id)
+  implicit val BlurBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Blur] = BSONBooleanNullHandler.as[Blur](Blur.apply, _.id)
 
-  implicit val TimeVarianceBSONHandler = BSONIntegerHandler.as[TimeVariance](
+  implicit val TimeVarianceBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.TimeVariance] = BSONIntegerHandler.as[TimeVariance](
     i => TimeVariance(i.toFloat / TimeVariance.intFactor),
     v => (v.id * TimeVariance.intFactor).toInt
   )
 
-  implicit val DateRangeBSONHandler = Macros.handler[lila.insight.DateRange]
-  implicit val PeriodBSONHandler    = intAnyValHandler[Period](_.days, Period.apply)
+  implicit val DateRangeBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.insight.DateRange] = Macros.handler[lila.insight.DateRange]
+  implicit val PeriodBSONHandler: reactivemongo.api.bson.BSONHandler[lila.insight.Period]    = intAnyValHandler[Period](_.days, Period.apply)
   implicit val clockPercentHandler: BSONHandler[ClockPercent] =
     percentAsIntHandler[ClockPercent](_.value, ClockPercent.apply)
 
-  implicit def MoveBSONHandler = new BSON[InsightMove] {
+  implicit def MoveBSONHandler: lila.db.BSON[lila.insight.InsightMove] = new BSON[InsightMove] {
     def reads(r: BSON.Reader) =
       InsightMove(
         phase = r.get[Phase]("p"),
@@ -83,7 +83,7 @@ object BSONHandlers {
       )
   }
 
-  implicit def EntryBSONHandler = new BSON[InsightEntry] {
+  implicit def EntryBSONHandler: lila.db.BSON[lila.insight.InsightEntry] = new BSON[InsightEntry] {
     import InsightEntry.BSONFields._
     def reads(r: BSON.Reader) =
       InsightEntry(

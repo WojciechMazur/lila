@@ -9,12 +9,13 @@ import lila.db.BSON
 import lila.db.BSON.{ Reader, Writer }
 import lila.db.dsl._
 
+
 private object BSONHandlers {
 
   import Challenge._
   import lila.game.BSONHandlers.RulesHandler
 
-  implicit val ColorChoiceBSONHandler = BSONIntegerHandler.as[ColorChoice](
+  implicit val ColorChoiceBSONHandler: reactivemongo.api.bson.BSONHandler[lila.challenge.Challenge.ColorChoice] = BSONIntegerHandler.as[ColorChoice](
     {
       case 1 => ColorChoice.White
       case 2 => ColorChoice.Black
@@ -26,7 +27,7 @@ private object BSONHandlers {
       case ColorChoice.Random => 0
     }
   )
-  implicit val TimeControlBSONHandler = new BSON[TimeControl] {
+  implicit val TimeControlBSONHandler: lila.db.BSON[lila.challenge.Challenge.TimeControl]{def reads(r: lila.db.BSON.Reader): Product with lila.challenge.Challenge.TimeControl with java.io.Serializable} = new BSON[TimeControl] {
     import cats.implicits._
     def reads(r: Reader) =
       (r.intO("l"), r.intO("i")) mapN { (limit, inc) =>
@@ -41,11 +42,11 @@ private object BSONHandlers {
         case TimeControl.Unlimited                       => $empty
       }
   }
-  implicit val VariantBSONHandler       = valueMapHandler(Variant.byId)(_.id)
-  implicit val StatusBSONHandler        = valueMapHandler(Status.byId)(_.id)
-  implicit val DeclineReasonBSONHandler = valueMapHandler(DeclineReason.byKey)(_.key)
+  implicit val VariantBSONHandler: reactivemongo.api.bson.BSONHandler[chess.variant.Variant]       = valueMapHandler(Variant.byId)(_.id)
+  implicit val StatusBSONHandler: reactivemongo.api.bson.BSONHandler[lila.challenge.Challenge.Status]        = valueMapHandler(Status.byId)(_.id)
+  implicit val DeclineReasonBSONHandler: reactivemongo.api.bson.BSONHandler[lila.challenge.Challenge.DeclineReason] = valueMapHandler(DeclineReason.byKey)(_.key)
 
-  implicit val RatingBSONHandler = new BSON[Rating] {
+  implicit val RatingBSONHandler: lila.db.BSON[lila.challenge.Challenge.Rating] = new BSON[Rating] {
     def reads(r: Reader) = Rating(r.int("i"), r.boolD("p"))
     def writes(w: Writer, r: Rating) =
       $doc(
@@ -53,7 +54,7 @@ private object BSONHandlers {
         "p" -> w.boolO(r.provisional)
       )
   }
-  implicit val RegisteredBSONHandler = new BSON[Challenger.Registered] {
+  implicit val RegisteredBSONHandler: lila.db.BSON[lila.challenge.Challenge.Challenger.Registered] = new BSON[Challenger.Registered] {
     def reads(r: Reader) = Challenger.Registered(r.str("id"), r.get[Rating]("r"))
     def writes(w: Writer, r: Challenger.Registered) =
       $doc(
@@ -61,11 +62,11 @@ private object BSONHandlers {
         "r"  -> r.rating
       )
   }
-  implicit val AnonymousBSONHandler = new BSON[Challenger.Anonymous] {
+  implicit val AnonymousBSONHandler: lila.db.BSON[lila.challenge.Challenge.Challenger.Anonymous] = new BSON[Challenger.Anonymous] {
     def reads(r: Reader)                           = Challenger.Anonymous(r.str("s"))
     def writes(w: Writer, a: Challenger.Anonymous) = $doc("s" -> a.secret)
   }
-  implicit val ChallengerBSONHandler = new BSON[Challenger] {
+  implicit val ChallengerBSONHandler: lila.db.BSON[lila.challenge.Challenge.Challenger] = new BSON[Challenger] {
     def reads(r: Reader) =
       if (r contains "id") RegisteredBSONHandler reads r
       else if (r contains "s") AnonymousBSONHandler reads r
@@ -78,7 +79,7 @@ private object BSONHandlers {
       }
   }
 
-  implicit private val OpenForIdsBSONHandler = tuple2BSONHandler[lila.user.User.ID]
-  implicit val ChallengeOpenBSONHandler      = Macros.handler[Challenge.Open]
-  implicit val ChallengeBSONHandler          = Macros.handler[Challenge]
+  implicit private val OpenForIdsBSONHandler: reactivemongo.api.bson.BSONHandler[(lila.user.User.ID, lila.user.User.ID)] = tuple2BSONHandler[lila.user.User.ID]
+  implicit val ChallengeOpenBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.challenge.Challenge.Open]      = Macros.handler[Challenge.Open]
+  implicit val ChallengeBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.challenge.Challenge]          = Macros.handler[Challenge]
 }

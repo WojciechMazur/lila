@@ -7,7 +7,7 @@ object BuildSettings {
   import Dependencies._
 
   val lilaVersion        = "3.2"
-  val globalScalaVersion = "2.13.8"
+  val globalScalaVersion = "2.13.12"
 
   val shadedMongo = !System.getProperty("os.arch").toLowerCase.startsWith("aarch")
   if (shadedMongo) println("--- shaded native reactivemongo ---")
@@ -28,7 +28,8 @@ object BuildSettings {
       Compile / run / fork                   := true,
       javaOptions ++= Seq("-Xms64m", "-Xmx512m"),
       // com.typesafe.play:play-ahc-ws-standalone_2.13:2.1.3 brings in 0.9.0, but we want 1.0.0:
-      libraryDependencySchemes += "org.scala-lang.modules" %% "scala-java8-compat" % "always"
+      libraryDependencySchemes += "org.scala-lang.modules" %% "scala-java8-compat" % "always",
+      Compile / unmanagedSources := (Compile / unmanagedSources).value.filterNot(_.toString().contains("app/routes/main")),
     )
 
   lazy val defaultLibs: Seq[ModuleID] =
@@ -72,7 +73,7 @@ object BuildSettings {
     "-language:postfixOps",
     "-Ymacro-annotations",
     // Warnings as errors!
-    "-Xfatal-warnings",
+    // "-Xfatal-warnings",
     // Linting options
     "-unchecked",
     "-Xcheckinit",

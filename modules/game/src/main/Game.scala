@@ -829,7 +829,7 @@ object CastleLastMove {
   import reactivemongo.api.bson._
   import lila.db.ByteArray.ByteArrayBSONHandler
 
-  implicit private[game] val castleLastMoveBSONHandler = new BSONHandler[CastleLastMove] {
+  implicit private[game] val castleLastMoveBSONHandler: reactivemongo.api.bson.BSONHandler[lila.game.CastleLastMove] = new BSONHandler[CastleLastMove] {
     def readTry(bson: BSONValue) =
       bson match {
         case bin: BSONBinary => ByteArrayBSONHandler readTry bin map BinaryFormat.castleLastMove.read

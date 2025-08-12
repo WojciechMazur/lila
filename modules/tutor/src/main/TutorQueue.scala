@@ -50,7 +50,7 @@ final private class TutorQueue(
       .void >> fetchStatus(user)
   }
 
-  implicit private val nextReader    = Macros.reader[Next]
+  implicit private val nextReader: reactivemongo.api.bson.BSONDocumentReader[lila.tutor.TutorQueue.Next]    = Macros.reader[Next]
   def next: Fu[Option[Next]]         = queueColl.find($empty).sort($sort asc F.requestedAt).one[Next]
   def start(userId: User.ID): Funit  = queueColl.updateField($id(userId), F.startedAt, DateTime.now).void
   def remove(userId: User.ID): Funit = queueColl.delete.one($id(userId)).void

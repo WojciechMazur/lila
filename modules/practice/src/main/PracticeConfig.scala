@@ -16,10 +16,10 @@ final class PracticeConfig(
 object PracticeConfig {
   val empty = new PracticeConfig(Nil)
 
-  implicit private val studyLoader   = AutoConfig.loader[PracticeConfigStudy]
-  implicit private val sectionLoader = AutoConfig.loader[PracticeConfigSection]
+  implicit private val studyLoader: play.api.ConfigLoader[lila.practice.PracticeConfigStudy]   = AutoConfig.loader[PracticeConfigStudy]
+  implicit private val sectionLoader: play.api.ConfigLoader[lila.practice.PracticeConfigSection] = AutoConfig.loader[PracticeConfigSection]
 
-  implicit val loader = AutoConfig.loader[PracticeConfig]
+  implicit val loader: play.api.ConfigLoader[lila.practice.PracticeConfig] = AutoConfig.loader[PracticeConfig]
 }
 
 final class PracticeConfigSection(

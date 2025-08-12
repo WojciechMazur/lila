@@ -4,5 +4,5 @@ private[teamSearch] case class Query(text: String)
 
 object Query {
 
-  implicit val jsonWriter = play.api.libs.json.Json.writes[Query]
+  implicit val jsonWriter: play.api.libs.json.OWrites[lila.teamSearch.Query] = play.api.libs.json.Json.writes[Query]
 }

@@ -131,7 +131,7 @@ object OpeningExplorer {
 
   case class GameRef(id: Game.ID)
 
-  implicit private val moveReads     = Json.reads[Move]
-  implicit private val gameReads     = Json.reads[GameRef]
-  implicit private val positionReads = Json.reads[Position]
+  implicit private val moveReads: play.api.libs.json.Reads[lila.opening.OpeningExplorer.Move]     = Json.reads[Move]
+  implicit private val gameReads: play.api.libs.json.Reads[lila.opening.OpeningExplorer.GameRef]     = Json.reads[GameRef]
+  implicit private val positionReads: play.api.libs.json.Reads[lila.opening.OpeningExplorer.Position] = Json.reads[Position]
 }

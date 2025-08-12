@@ -9,18 +9,18 @@ import lila.rating.PerfType
 
 final class PerfStatStorage(coll: AsyncCollFailingSilently)(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val UserIdBSONHandler       = stringAnyValHandler[UserId](_.value, UserId.apply)
-  implicit private val RatingAtBSONHandler     = Macros.handler[RatingAt]
-  implicit private val GameAtBSONHandler       = Macros.handler[GameAt]
-  implicit private val ResultBSONHandler       = Macros.handler[Result]
-  implicit private val ResultsBSONHandler      = Macros.handler[Results]
-  implicit private val StreakBSONHandler       = Macros.handler[Streak]
-  implicit private val StreaksBSONHandler      = Macros.handler[Streaks]
-  implicit private val PlayStreakBSONHandler   = Macros.handler[PlayStreak]
-  implicit private val ResultStreakBSONHandler = Macros.handler[ResultStreak]
-  implicit private val AvgBSONHandler          = Macros.handler[Avg]
-  implicit private val CountBSONHandler        = Macros.handler[Count]
-  implicit private val PerfStatBSONHandler     = Macros.handler[PerfStat]
+  implicit private val UserIdBSONHandler: reactivemongo.api.bson.BSONHandler[lila.perfStat.UserId]       = stringAnyValHandler[UserId](_.value, UserId.apply)
+  implicit private val RatingAtBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.RatingAt]     = Macros.handler[RatingAt]
+  implicit private val GameAtBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.GameAt]       = Macros.handler[GameAt]
+  implicit private val ResultBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Result]       = Macros.handler[Result]
+  implicit private val ResultsBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Results]      = Macros.handler[Results]
+  implicit private val StreakBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Streak]       = Macros.handler[Streak]
+  implicit private val StreaksBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Streaks]      = Macros.handler[Streaks]
+  implicit private val PlayStreakBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.PlayStreak]   = Macros.handler[PlayStreak]
+  implicit private val ResultStreakBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.ResultStreak] = Macros.handler[ResultStreak]
+  implicit private val AvgBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Avg]          = Macros.handler[Avg]
+  implicit private val CountBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.Count]        = Macros.handler[Count]
+  implicit private val PerfStatBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.perfStat.PerfStat]     = Macros.handler[PerfStat]
 
   def find(userId: String, perfType: PerfType): Fu[Option[PerfStat]] =
     coll(_.byId[PerfStat](PerfStat.makeId(userId, perfType)))

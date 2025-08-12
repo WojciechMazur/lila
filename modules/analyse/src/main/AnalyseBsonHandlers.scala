@@ -6,7 +6,7 @@ import reactivemongo.api.bson._
 
 object AnalyseBsonHandlers {
 
-  implicit val analysisBSONHandler = new BSON[Analysis] {
+  implicit val analysisBSONHandler: lila.db.BSON[lila.analyse.Analysis] = new BSON[Analysis] {
     def reads(r: BSON.Reader) = {
       val startPly = r intD "ply"
       val raw      = r str "data"
@@ -30,9 +30,9 @@ object AnalyseBsonHandlers {
       )
   }
 
-  implicit val winPercentHandler = percentAsIntHandler[WinPercent](_.value, WinPercent.apply)
+  implicit val winPercentHandler: reactivemongo.api.bson.BSONHandler[lila.analyse.WinPercent] = percentAsIntHandler[WinPercent](_.value, WinPercent.apply)
 
-  implicit val accuracyPercentHandler = percentAsIntHandler[AccuracyPercent](_.value, AccuracyPercent.apply)
+  implicit val accuracyPercentHandler: reactivemongo.api.bson.BSONHandler[lila.analyse.AccuracyPercent] = percentAsIntHandler[AccuracyPercent](_.value, AccuracyPercent.apply)
 
-  implicit val externalEngineHandler = Macros.handler[ExternalEngine]
+  implicit val externalEngineHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.analyse.ExternalEngine] = Macros.handler[ExternalEngine]
 }

@@ -27,7 +27,7 @@ final private class PayPalClient(
   import JsonHandlers.payPal._
   import WebService._
 
-  implicit private val moneyWrites = OWrites[Money] { money =>
+  implicit private val moneyWrites: play.api.libs.json.OWrites[lila.plan.Money] = OWrites[Money] { money =>
     Json.obj(
       "currency_code" -> money.currencyCode,
       "value"         -> money.amount
@@ -254,8 +254,8 @@ object PayPalClient {
       @ConfigName("keys.public") publicKey: String,
       @ConfigName("keys.secret") secretKey: config.Secret
   )
-  implicit private[plan] val productsLoader     = AutoConfig.loader[ProductIds]
-  implicit private[plan] val payPalConfigLoader = AutoConfig.loader[Config]
+  implicit private[plan] val productsLoader: play.api.ConfigLoader[lila.plan.ProductIds]     = AutoConfig.loader[ProductIds]
+  implicit private[plan] val payPalConfigLoader: play.api.ConfigLoader[lila.plan.PayPalClient.Config] = AutoConfig.loader[Config]
 
   def locale(lang: Lang): Option[String] =
     lang.locale.toString.some.filter(locales.contains)

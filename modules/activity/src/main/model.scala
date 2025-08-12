@@ -50,7 +50,7 @@ object model {
         case (score, _) => score
       }
   }
-  implicit val ScoreZero = Zero(Score(0, 0, 0, none))
+  implicit val ScoreZero: alleycats.Zero[lila.activity.model.Score] = Zero(Score(0, 0, 0, none))
 
   case class GameId(value: String) extends AnyVal
 }

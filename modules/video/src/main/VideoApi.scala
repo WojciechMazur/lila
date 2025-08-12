@@ -16,12 +16,12 @@ final private[video] class VideoApi(
     cacheApi: lila.memo.CacheApi
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val YoutubeBSONHandler = {
+  implicit private val YoutubeBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.video.Youtube.Metadata] = {
     import Youtube.Metadata
     Macros.handler[Metadata]
   }
-  implicit private val VideoBSONHandler = Macros.handler[Video]
-  implicit private val TagNbBSONHandler = Macros.handler[TagNb]
+  implicit private val VideoBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.video.Video] = Macros.handler[Video]
+  implicit private val TagNbBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.video.TagNb] = Macros.handler[TagNb]
   import View.viewBSONHandler
 
   private def videoViews(userOption: Option[User])(videos: Seq[Video]): Fu[Seq[VideoView]] =

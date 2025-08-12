@@ -22,7 +22,7 @@ private object BSONHandlers {
   val idSep                          = ':'
   def regexId(userId: User.ID): Bdoc = "_id" $startsWith s"$userId$idSep"
 
-  implicit lazy val activityIdHandler = {
+  implicit lazy val activityIdHandler: reactivemongo.api.bson.BSONHandler[lila.activity.Activity.Id] = {
     tryHandler[Id](
       { case BSONString(v) =>
         v split idSep match {
@@ -34,8 +34,8 @@ private object BSONHandlers {
     )
   }
 
-  implicit private lazy val ratingHandler = BSONIntegerHandler.as[Rating](Rating.apply, _.value)
-  implicit private lazy val ratingProgHandler = tryHandler[RatingProg](
+  implicit private lazy val ratingHandler: reactivemongo.api.bson.BSONHandler[lila.activity.model.Rating] = BSONIntegerHandler.as[Rating](Rating.apply, _.value)
+  implicit private lazy val ratingProgHandler: reactivemongo.api.bson.BSONHandler[lila.activity.model.RatingProg] = tryHandler[RatingProg](
     { case v: BSONArray =>
       for {
         before <- v.getAsTry[Rating](0)
@@ -45,7 +45,7 @@ private object BSONHandlers {
     o => BSONArray(o.before, o.after)
   )
 
-  implicit private lazy val scoreHandler = new lila.db.BSON[Score] {
+  implicit private lazy val scoreHandler: lila.db.BSON[lila.activity.model.Score] = new lila.db.BSON[Score] {
     private val win  = "w"
     private val loss = "l"
     private val draw = "d"
@@ -68,55 +68,55 @@ private object BSONHandlers {
       )
   }
 
-  implicit lazy val gamesHandler =
+  implicit lazy val gamesHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Games] =
     typedMapHandler[PerfType, Score](perfTypeKeyIso)
       .as[Games](Games.apply, _.value)
 
-  implicit private lazy val gameIdHandler = BSONStringHandler.as[GameId](GameId.apply, _.value)
+  implicit private lazy val gameIdHandler: reactivemongo.api.bson.BSONHandler[lila.activity.model.GameId] = BSONStringHandler.as[GameId](GameId.apply, _.value)
 
-  implicit private lazy val forumPostIdHandler = BSONStringHandler.as[ForumPostId](ForumPostId.apply, _.value)
-  implicit lazy val forumPostsHandler =
+  implicit private lazy val forumPostIdHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.ForumPostId] = BSONStringHandler.as[ForumPostId](ForumPostId.apply, _.value)
+  implicit lazy val forumPostsHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.ForumPosts] =
     isoHandler[ForumPosts, List[ForumPostId]]((p: ForumPosts) => p.value, ForumPosts.apply _)
 
-  implicit private lazy val ublogPostIdHandler = BSONStringHandler.as[UblogPostId](UblogPostId.apply, _.value)
-  implicit lazy val ublogPostsHandler =
+  implicit private lazy val ublogPostIdHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.UblogPostId] = BSONStringHandler.as[UblogPostId](UblogPostId.apply, _.value)
+  implicit lazy val ublogPostsHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.UblogPosts] =
     isoHandler[UblogPosts, List[UblogPostId]]((p: UblogPosts) => p.value, UblogPosts.apply _)
 
-  implicit lazy val puzzlesHandler = isoHandler[Puzzles, Score]((p: Puzzles) => p.score, Puzzles.apply _)
+  implicit lazy val puzzlesHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Puzzles] = isoHandler[Puzzles, Score]((p: Puzzles) => p.score, Puzzles.apply _)
 
-  implicit lazy val stormHandler = new lila.db.BSON[Storm] {
+  implicit lazy val stormHandler: lila.db.BSON[lila.activity.activities.Storm] = new lila.db.BSON[Storm] {
     def reads(r: lila.db.BSON.Reader)            = Storm(r.intD("r"), r.intD("s"))
     def writes(w: lila.db.BSON.Writer, s: Storm) = BSONDocument("r" -> s.runs, "s" -> s.score)
   }
 
-  implicit lazy val racerHandler = new lila.db.BSON[Racer] {
+  implicit lazy val racerHandler: lila.db.BSON[lila.activity.activities.Racer] = new lila.db.BSON[Racer] {
     def reads(r: lila.db.BSON.Reader)            = Racer(r.intD("r"), r.intD("s"))
     def writes(w: lila.db.BSON.Writer, r: Racer) = BSONDocument("r" -> r.runs, "s" -> r.score)
   }
 
-  implicit lazy val streakHandler = new lila.db.BSON[Streak] {
+  implicit lazy val streakHandler: lila.db.BSON[lila.activity.activities.Streak] = new lila.db.BSON[Streak] {
     def reads(r: lila.db.BSON.Reader)             = Streak(r.intD("r"), r.intD("s"))
     def writes(w: lila.db.BSON.Writer, r: Streak) = BSONDocument("r" -> r.runs, "s" -> r.score)
   }
 
-  implicit lazy val learnHandler =
+  implicit lazy val learnHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Learn] =
     typedMapHandler[Learn.Stage, Int](Iso.string(Learn.Stage.apply, _.value))
       .as[Learn](Learn.apply, _.value)
 
-  implicit lazy val practiceHandler =
+  implicit lazy val practiceHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Practice] =
     typedMapHandler[Study.Id, Int](Iso.string[Study.Id](Study.Id.apply, _.value))
       .as[Practice](Practice.apply, _.value)
 
-  implicit lazy val simulIdHandler = BSONStringHandler.as[SimulId](SimulId.apply, _.value)
-  implicit lazy val simulsHandler =
+  implicit lazy val simulIdHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.SimulId] = BSONStringHandler.as[SimulId](SimulId.apply, _.value)
+  implicit lazy val simulsHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Simuls] =
     isoHandler[Simuls, List[SimulId]]((s: Simuls) => s.value, Simuls.apply _)
 
-  implicit lazy val corresHandler = Macros.handler[Corres]
-  implicit lazy val patronHandler = BSONIntegerHandler.as[Patron](Patron.apply, _.months)
+  implicit lazy val corresHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.activity.activities.Corres] = Macros.handler[Corres]
+  implicit lazy val patronHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Patron] = BSONIntegerHandler.as[Patron](Patron.apply, _.months)
 
-  implicit lazy val followListHandler = Macros.handler[FollowList]
+  implicit lazy val followListHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.activity.activities.FollowList] = Macros.handler[FollowList]
 
-  implicit lazy val followsHandler = new lila.db.BSON[Follows] {
+  implicit lazy val followsHandler: lila.db.BSON[lila.activity.activities.Follows] = new lila.db.BSON[Follows] {
     def reads(r: lila.db.BSON.Reader) =
       Follows(
         in = r.getO[FollowList]("i").filterNot(_.isEmpty),
@@ -129,16 +129,16 @@ private object BSONHandlers {
       )
   }
 
-  implicit lazy val studiesHandler =
+  implicit lazy val studiesHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Studies] =
     isoHandler[Studies, List[Study.Id]]((s: Studies) => s.value, Studies.apply _)
-  implicit lazy val teamsHandler =
+  implicit lazy val teamsHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Teams] =
     isoHandler[Teams, List[String]]((s: Teams) => s.value, Teams.apply _)
 
-  implicit lazy val swissRankHandler = new lila.db.BSON[SwissRank] {
+  implicit lazy val swissRankHandler: lila.db.BSON[lila.activity.activities.SwissRank] = new lila.db.BSON[SwissRank] {
     def reads(r: lila.db.BSON.Reader)                = SwissRank(Swiss.Id(r.str("i")), r.intD("r"))
     def writes(w: lila.db.BSON.Writer, s: SwissRank) = BSONDocument("i" -> s.id, "r" -> s.rank)
   }
-  implicit lazy val swissesHandler =
+  implicit lazy val swissesHandler: reactivemongo.api.bson.BSONHandler[lila.activity.activities.Swisses] =
     isoHandler[Swisses, List[SwissRank]]((s: Swisses) => s.value, Swisses.apply _)
 
   object ActivityFields {
@@ -162,7 +162,7 @@ private object BSONHandlers {
     val stream     = "st"
   }
 
-  implicit lazy val activityHandler = new lila.db.BSON[Activity] {
+  implicit lazy val activityHandler: lila.db.BSON[lila.activity.Activity] = new lila.db.BSON[Activity] {
 
     import ActivityFields._
 

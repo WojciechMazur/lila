@@ -36,7 +36,7 @@ object CoachProfileForm {
     )
 
   private case class TagifyLang(code: String)
-  implicit private val TagifyLangReads = Json.reads[TagifyLang]
+  implicit private val TagifyLangReads: play.api.libs.json.Reads[lila.coach.CoachProfileForm.TagifyLang] = Json.reads[TagifyLang]
 
   case class Data(
       listed: Boolean,
@@ -60,7 +60,7 @@ object CoachProfileForm {
 
   import CoachProfile.RichText
 
-  implicit private val richTextFormat =
+  implicit private val richTextFormat: play.api.data.format.Formatter[lila.coach.CoachProfile.RichText] =
     lila.common.Form.formatter.stringFormatter[RichText](_.value, RichText.apply)
   private def richText = of[RichText]
 }

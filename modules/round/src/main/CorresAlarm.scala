@@ -25,7 +25,7 @@ final private class CorresAlarm(
       expiresAt: DateTime
   )
 
-  implicit private val AlarmHandler = reactivemongo.api.bson.Macros.handler[Alarm]
+  implicit private val AlarmHandler: reactivemongo.api.bson.BSONDocumentHandler[CorresAlarm.this.Alarm] = reactivemongo.api.bson.Macros.handler[Alarm]
 
   Bus.subscribeFun("finishGame") { case lila.game.actorApi.FinishGame(game, _, _) =>
     if (game.hasCorrespondenceClock && !game.hasAi) coll.delete.one($id(game.id)).unit

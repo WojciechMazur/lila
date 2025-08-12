@@ -15,7 +15,7 @@ object Spotlight {
 
   import Schedule.Freq._
 
-  implicit private val importanceOrdering = Ordering.by[Tournament, Int](_.schedule.??(_.freq.importance))
+  implicit private val importanceOrdering: scala.math.Ordering[lila.tournament.Tournament] = Ordering.by[Tournament, Int](_.schedule.??(_.freq.importance))
 
   def select(tours: List[Tournament], user: Option[User], max: Int): List[Tournament] =
     user.fold(select(tours, max)) { select(tours, _, max) }

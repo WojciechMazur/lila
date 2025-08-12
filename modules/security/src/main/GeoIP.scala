@@ -40,7 +40,7 @@ object GeoIP {
       file: String,
       @ConfigName("cache_ttl") cacheTtl: FiniteDuration
   )
-  implicit val configLoader = AutoConfig.loader[Config]
+  implicit val configLoader: play.api.ConfigLoader[lila.security.GeoIP.Config] = AutoConfig.loader[Config]
 }
 
 case class Location(

@@ -23,16 +23,16 @@ final class JsonView(getLightUser: LightUser.GetterSync) {
     )
   }
 
-  implicit val ratingAtWrites                      = Json.writes[RatingAt]
-  implicit val gameAtWrites                        = Json.writes[GameAt]
-  implicit val resultWrites                        = Json.writes[Result]
-  implicit val resultsWrites                       = Json.writes[Results]
-  implicit val streakWrites                        = Json.writes[Streak]
-  implicit val streaksWrites                       = Json.writes[Streaks]
-  implicit val playStreakWrites                    = Json.writes[PlayStreak]
-  implicit val resultStreakWrites                  = Json.writes[ResultStreak]
-  implicit val countWrites                         = Json.writes[Count]
-  implicit def perfStatWrites(implicit lang: Lang) = Json.writes[PerfStat]
+  implicit val ratingAtWrites: play.api.libs.json.OWrites[lila.perfStat.RatingAt]                      = Json.writes[RatingAt]
+  implicit val gameAtWrites: play.api.libs.json.OWrites[lila.perfStat.GameAt]                        = Json.writes[GameAt]
+  implicit val resultWrites: play.api.libs.json.OWrites[lila.perfStat.Result]                        = Json.writes[Result]
+  implicit val resultsWrites: play.api.libs.json.OWrites[lila.perfStat.Results]                       = Json.writes[Results]
+  implicit val streakWrites: play.api.libs.json.OWrites[lila.perfStat.Streak]                        = Json.writes[Streak]
+  implicit val streaksWrites: play.api.libs.json.OWrites[lila.perfStat.Streaks]                       = Json.writes[Streaks]
+  implicit val playStreakWrites: play.api.libs.json.OWrites[lila.perfStat.PlayStreak]                    = Json.writes[PlayStreak]
+  implicit val resultStreakWrites: play.api.libs.json.OWrites[lila.perfStat.ResultStreak]                  = Json.writes[ResultStreak]
+  implicit val countWrites: play.api.libs.json.OWrites[lila.perfStat.Count]                         = Json.writes[Count]
+  implicit def perfStatWrites(implicit lang: Lang): play.api.libs.json.OWrites[lila.perfStat.PerfStat] = Json.writes[PerfStat]
 
   def apply(data: PerfStatData)(implicit lang: Lang) =
     Json.obj(

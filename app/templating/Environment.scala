@@ -35,7 +35,7 @@ object Environment
   def netConfig           = env.net
   def netBaseUrl          = env.net.baseUrl.value
   def contactEmailInClear = env.net.email.value
-  implicit def netDomain  = env.net.domain
+  implicit def netDomain: lila.common.config.NetDomain  = env.net.domain
 
   lazy val siteName: String =
     if (env.net.siteName == "localhost:9663") "lichess.dev"

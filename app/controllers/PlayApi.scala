@@ -16,7 +16,7 @@ final class PlayApi(
     mat: akka.stream.Materializer
 ) extends LilaController(env) {
 
-  implicit private def autoReqLang(implicit req: RequestHeader) = reqLang(req)
+  implicit private def autoReqLang(implicit req: RequestHeader): play.api.i18n.Lang = reqLang(req)
 
   // bot endpoints
 

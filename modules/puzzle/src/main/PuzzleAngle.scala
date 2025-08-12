@@ -58,5 +58,5 @@ object PuzzleAngle {
       openings: PuzzleOpeningCollection
   )
 
-  implicit val angleIso = lila.common.Iso.string[PuzzleAngle](findOrMix, _.key)
+  implicit val angleIso: lila.common.Iso.StringIso[lila.puzzle.PuzzleAngle] = lila.common.Iso.string[PuzzleAngle](findOrMix, _.key)
 }

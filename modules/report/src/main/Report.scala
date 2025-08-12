@@ -19,7 +19,7 @@ case class Report(
 
   import Report.{ Atom, Score }
 
-  implicit private val ordering = scala.math.Ordering.Double.TotalOrdering
+  implicit private val ordering: math.Ordering.Double.TotalOrdering.type = scala.math.Ordering.Double.TotalOrdering
 
   def id   = _id
   def slug = _id
@@ -100,7 +100,7 @@ object Report {
     def atLeast(s: Score) = Score(value atLeast s.value)
     def withinBounds      = Score(value atLeast 5 atMost 100)
   }
-  implicit val scoreIso = lila.common.Iso.double[Score](Score.apply, _.value)
+  implicit val scoreIso: lila.common.Iso.DoubleIso[lila.report.Report.Score] = lila.common.Iso.double[Score](Score.apply, _.value)
 
   case class Atom(
       by: ReporterId,

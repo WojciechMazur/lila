@@ -18,6 +18,7 @@ import lila.memo.SettingStore
 import lila.rating.PerfType
 import lila.socket.Socket.SocketVersion
 import lila.user.{ LightUserApi, User }
+import lila.quote.Quote
 
 final class JsonView(
     lightUserApi: LightUserApi,
@@ -114,7 +115,7 @@ final class JsonView(
           .add("verdicts" -> verdicts.map(Condition.JSONHandlers.verdictsFor(_, lang)))
           .add("schedule" -> tour.schedule.map(scheduleJson))
           .add("private" -> tour.isPrivate)
-          .add("quote" -> tour.isCreated.option(lila.quote.Quote.one(tour.id)))
+          .add("quote" -> tour.isCreated.option(Quote.one(tour.id)))
           .add("defender" -> shieldOwner.map(_.value))
           .add("greatPlayer" -> GreatPlayer.wikiUrl(tour.name).map { url =>
             Json.obj("name" -> tour.name, "url" -> url)

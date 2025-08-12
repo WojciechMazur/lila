@@ -63,7 +63,7 @@ object LiveStreams {
       )
   }
 
-  implicit val zero = alleycats.Zero(WithTitles(LiveStreams(Nil), Map.empty))
+  implicit val zero: alleycats.Zero[lila.streamer.LiveStreams.WithTitles] = alleycats.Zero(WithTitles(LiveStreams(Nil), Map.empty))
 }
 
 final class LiveStreamApi(

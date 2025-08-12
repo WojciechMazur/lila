@@ -23,7 +23,7 @@ object LightUser {
 
   val ghost: Ghost = LightUser("ghost", "ghost", none, false)
 
-  implicit val lightUserWrites = OWrites[LightUser] { u =>
+  implicit val lightUserWrites: play.api.libs.json.OWrites[lila.common.LightUser] = OWrites[LightUser] { u =>
     writeNoId(u) + ("id" -> JsString(u.id))
   }
 

@@ -187,15 +187,15 @@ object SwissCondition {
   object BSONHandlers {
     import reactivemongo.api.bson._
     import lila.db.dsl._
-    implicit private val NbRatedGameHandler = Macros.handler[NbRatedGame]
-    implicit private val MaxRatingHandler   = Macros.handler[MaxRating]
-    implicit private val MinRatingHandler   = Macros.handler[MinRating]
-    implicit private val TitledHandler = quickHandler[Titled.type](
+    implicit private val NbRatedGameHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissCondition.NbRatedGame] = Macros.handler[NbRatedGame]
+    implicit private val MaxRatingHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissCondition.MaxRating]   = Macros.handler[MaxRating]
+    implicit private val MinRatingHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissCondition.MinRating]   = Macros.handler[MinRating]
+    implicit private val TitledHandler: reactivemongo.api.bson.BSONHandler[lila.swiss.SwissCondition.Titled.type] = quickHandler[Titled.type](
       { case _: BSONValue => Titled },
       _ => BSONBoolean(true)
     )
-    implicit private val AllowListHandler = Macros.handler[AllowList]
-    implicit val AllBSONHandler           = Macros.handler[All]
+    implicit private val AllowListHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissCondition.AllowList] = Macros.handler[AllowList]
+    implicit val AllBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.swiss.SwissCondition.All]           = Macros.handler[All]
   }
 
   object DataForm {

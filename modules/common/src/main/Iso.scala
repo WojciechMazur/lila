@@ -54,20 +54,20 @@ object Iso {
 
   implicit val stringIsoIdentity: Iso[String, String] = isoIdentity[String]
 
-  implicit val ipAddressIso = string[IpAddress](IpAddress.unchecked, _.value)
+  implicit val ipAddressIso: lila.common.Iso.StringIso[lila.common.IpAddress] = string[IpAddress](IpAddress.unchecked, _.value)
 
-  implicit val emailAddressIso = string[EmailAddress](EmailAddress.apply, _.value)
+  implicit val emailAddressIso: lila.common.Iso.StringIso[lila.common.EmailAddress] = string[EmailAddress](EmailAddress.apply, _.value)
 
-  implicit val normalizedEmailAddressIso =
+  implicit val normalizedEmailAddressIso: lila.common.Iso.StringIso[lila.common.NormalizedEmailAddress] =
     string[NormalizedEmailAddress](NormalizedEmailAddress.apply, _.value)
 
-  implicit val centisIso = int[Centis](Centis.apply, _.centis)
+  implicit val centisIso: lila.common.Iso.IntIso[chess.Centis] = int[Centis](Centis.apply, _.centis)
 
-  implicit val langIso = string[Lang](Lang.apply, _.toString)
+  implicit val langIso: lila.common.Iso.StringIso[play.api.i18n.Lang] = string[Lang](Lang.apply, _.toString)
 
-  implicit val fenIso = string[FEN](FEN.apply, _.value)
+  implicit val fenIso: lila.common.Iso.StringIso[chess.format.FEN] = string[FEN](FEN.apply, _.value)
 
-  implicit val markdownIso = string[Markdown](Markdown.apply, _.value)
+  implicit val markdownIso: lila.common.Iso.StringIso[lila.common.Markdown] = string[Markdown](Markdown.apply, _.value)
 
-  implicit val daysIso = int[Days](Days.apply, _.value)
+  implicit val daysIso: lila.common.Iso.IntIso[lila.common.Days] = int[Days](Days.apply, _.value)
 }

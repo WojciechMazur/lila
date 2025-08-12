@@ -27,7 +27,7 @@ final class Env(
     ws: play.api.libs.ws.StandaloneWSClient
 )(implicit ec: scala.concurrent.ExecutionContext, system: akka.actor.ActorSystem) {
 
-  implicit val picfitLoader = AutoConfig.loader[PicfitConfig]
+  implicit val picfitLoader: play.api.ConfigLoader[lila.memo.PicfitConfig] = AutoConfig.loader[PicfitConfig]
   private val config        = appConfig.get[MemoConfig]("memo")(AutoConfig.loader)
 
   lazy val configStore = wire[ConfigStore.Builder]

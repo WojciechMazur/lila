@@ -22,14 +22,14 @@ final class JsonView(
 ) {
 
   private object Writers {
-    implicit val intervalWrites = OWrites[Interval] { i =>
+    implicit val intervalWrites: play.api.libs.json.OWrites[org.joda.time.Interval] = OWrites[Interval] { i =>
       Json.obj("start" -> i.getStart, "end" -> i.getEnd)
     }
-    implicit val perfTypeWrites   = Writes[PerfType](pt => JsString(pt.key))
-    implicit val ratingWrites     = intIsoWriter(Iso.int[Rating](Rating.apply, _.value))
-    implicit val ratingProgWrites = Json.writes[RatingProg]
-    implicit val scoreWrites      = Json.writes[Score]
-    implicit val gamesWrites = OWrites[Games] { games =>
+    implicit val perfTypeWrites: play.api.libs.json.Writes[lila.rating.PerfType]   = Writes[PerfType](pt => JsString(pt.key))
+    implicit val ratingWrites: play.api.libs.json.Writes[lila.activity.model.Rating]     = intIsoWriter(Iso.int[Rating](Rating.apply, _.value))
+    implicit val ratingProgWrites: play.api.libs.json.OWrites[lila.activity.model.RatingProg] = Json.writes[RatingProg]
+    implicit val scoreWrites: play.api.libs.json.OWrites[lila.activity.model.Score]      = Json.writes[Score]
+    implicit val gamesWrites: play.api.libs.json.OWrites[lila.activity.activities.Games] = OWrites[Games] { games =>
       JsObject {
         games.value.toList.sortBy(-_._2.size).map { case (pt, score) =>
           pt.key -> scoreWrites.writes(score)
@@ -40,10 +40,10 @@ final class JsonView(
       JsString(v.key)
     }
     // writes as percentage
-    implicit val tourRatioWrites = Writes[TourRatio] { r =>
+    implicit val tourRatioWrites: play.api.libs.json.Writes[lila.tournament.LeaderboardApi.Ratio] = Writes[TourRatio] { r =>
       JsNumber((r.value * 100).toInt atLeast 1)
     }
-    implicit def tourEntryWrites(implicit lang: Lang) =
+    implicit def tourEntryWrites(implicit lang: Lang): play.api.libs.json.OWrites[lila.tournament.LeaderboardApi.Entry] =
       OWrites[TourEntry] { e =>
         Json.obj(
           "tournament" -> Json.obj(
@@ -56,12 +56,12 @@ final class JsonView(
           "rankPercent" -> e.rankRatio
         )
       }
-    implicit def toursWrites(implicit lang: Lang) = Json.writes[ActivityView.Tours]
-    implicit val puzzlesWrites                    = Json.writes[Puzzles]
-    implicit val stormWrites                      = Json.writes[Storm]
-    implicit val racerWrites                      = Json.writes[Racer]
-    implicit val streakWrites                     = Json.writes[Streak]
-    implicit def simulWrites(user: User) =
+    implicit def toursWrites(implicit lang: Lang): play.api.libs.json.OWrites[lila.activity.ActivityView.Tours] = Json.writes[ActivityView.Tours]
+    implicit val puzzlesWrites: play.api.libs.json.OWrites[lila.activity.activities.Puzzles]                    = Json.writes[Puzzles]
+    implicit val stormWrites: play.api.libs.json.OWrites[lila.activity.activities.Storm]                      = Json.writes[Storm]
+    implicit val racerWrites: play.api.libs.json.OWrites[lila.activity.activities.Racer]                      = Json.writes[Racer]
+    implicit val streakWrites: play.api.libs.json.OWrites[lila.activity.activities.Streak]                     = Json.writes[Streak]
+    implicit def simulWrites(user: User): play.api.libs.json.OWrites[lila.simul.Simul] =
       OWrites[Simul] { s =>
         Json.obj(
           "id"       -> s.id,
@@ -71,14 +71,14 @@ final class JsonView(
           "score"    -> Score(s.wins, s.losses, s.draws, none)
         )
       }
-    implicit val playerWrites = OWrites[lila.game.Player] { p =>
+    implicit val playerWrites: play.api.libs.json.OWrites[lila.game.Player] = OWrites[lila.game.Player] { p =>
       Json
         .obj()
         .add("aiLevel" -> p.aiLevel)
         .add("user" -> p.userId)
         .add("rating" -> p.rating)
     }
-    implicit val lightPovWrites = OWrites[LightPov] { p =>
+    implicit val lightPovWrites: play.api.libs.json.OWrites[lila.game.LightPov] = OWrites[LightPov] { p =>
       Json.obj(
         "id"       -> p.game.id,
         "color"    -> p.color,
@@ -86,14 +86,14 @@ final class JsonView(
         "opponent" -> p.opponent
       )
     }
-    implicit val followListWrites = Json.writes[FollowList]
-    implicit val followsWrites    = Json.writes[Follows]
-    implicit val teamsWrites = Writes[Teams] { s =>
+    implicit val followListWrites: play.api.libs.json.OWrites[lila.activity.activities.FollowList] = Json.writes[FollowList]
+    implicit val followsWrites: play.api.libs.json.OWrites[lila.activity.activities.Follows]    = Json.writes[Follows]
+    implicit val teamsWrites: play.api.libs.json.Writes[lila.activity.activities.Teams] = Writes[Teams] { s =>
       JsArray(s.value.map { id =>
         Json.obj("url" -> s"/team/$id", "name" -> getTeamName(id))
       })
     }
-    implicit val patronWrites = Json.writes[Patron]
+    implicit val patronWrites: play.api.libs.json.OWrites[lila.activity.activities.Patron] = Json.writes[Patron]
   }
   import Writers._
 

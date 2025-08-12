@@ -10,9 +10,9 @@ import lila.tree.Eval._
 
 object JsonHandlers {
 
-  implicit private val cpWriter     = intAnyValWriter[Cp](_.value)
-  implicit private val mateWriter   = intAnyValWriter[Mate](_.value)
-  implicit private val knodesWriter = intAnyValWriter[Knodes](_.value)
+  implicit private val cpWriter: play.api.libs.json.Writes[lila.tree.Eval.Cp]     = intAnyValWriter[Cp](_.value)
+  implicit private val mateWriter: play.api.libs.json.Writes[lila.tree.Eval.Mate]   = intAnyValWriter[Mate](_.value)
+  implicit private val knodesWriter: play.api.libs.json.Writes[lila.evalCache.EvalCacheEntry.Knodes] = intAnyValWriter[Knodes](_.value)
 
   def writeEval(e: Eval, fen: FEN) =
     Json.obj(

@@ -64,9 +64,9 @@ final class WinnersApi(
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
   import BSONHandlers._
-  implicit private val WinnerHandler      = reactivemongo.api.bson.Macros.handler[Winner]
-  implicit private val FreqWinnersHandler = reactivemongo.api.bson.Macros.handler[FreqWinners]
-  implicit private val AllWinnersHandler  = reactivemongo.api.bson.Macros.handler[AllWinners]
+  implicit private val WinnerHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.Winner]      = reactivemongo.api.bson.Macros.handler[Winner]
+  implicit private val FreqWinnersHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.FreqWinners] = reactivemongo.api.bson.Macros.handler[FreqWinners]
+  implicit private val AllWinnersHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.tournament.AllWinners]  = reactivemongo.api.bson.Macros.handler[AllWinners]
 
   private def fetchLastFreq(freq: Freq, since: DateTime): Fu[List[Tournament]] =
     tournamentRepo.coll

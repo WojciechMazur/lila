@@ -201,7 +201,7 @@ final class IrcApi(
   object charge {
     import lila.hub.actorApi.plan.ChargeEvent
     private var buffer: Vector[ChargeEvent] = Vector.empty
-    implicit private val amountOrdering     = Ordering.by[ChargeEvent, Int](_.cents)
+    implicit private val amountOrdering: scala.math.Ordering[lila.hub.actorApi.plan.ChargeEvent]     = Ordering.by[ChargeEvent, Int](_.cents)
 
     def apply(event: ChargeEvent): Funit = {
       buffer = buffer :+ event

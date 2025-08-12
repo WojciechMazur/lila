@@ -89,8 +89,8 @@ object FishnetOpeningBook {
         (16L - 2 * level) * turn.fold(black, white)
   }
 
-  implicit val moveReader     = Json.reads[Move]
-  implicit val responseReader = Json.reads[Response]
+  implicit val moveReader: play.api.libs.json.Reads[lila.fishnet.FishnetOpeningBook.Move]     = Json.reads[Move]
+  implicit val responseReader: play.api.libs.json.Reads[lila.fishnet.FishnetOpeningBook.Response] = Json.reads[Response]
 
   private val levelRatings: Map[Int, Seq[Int]] = Map(
     1 -> Seq(1600),

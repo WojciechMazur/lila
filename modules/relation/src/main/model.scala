@@ -28,7 +28,7 @@ object BSONHandlers {
 
   import reactivemongo.api.bson._
 
-  implicit private[relation] val followerBSONHandler = Macros.handler[Follower]
-  implicit private[relation] val followedBSONHandler = Macros.handler[Followed]
-  implicit private[relation] val blockedBSONHandler  = Macros.handler[Blocked]
+  implicit private[relation] val followerBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.relation.Follower] = Macros.handler[Follower]
+  implicit private[relation] val followedBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.relation.Followed] = Macros.handler[Followed]
+  implicit private[relation] val blockedBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.relation.Blocked]  = Macros.handler[Blocked]
 }

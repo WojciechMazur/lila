@@ -19,7 +19,7 @@ object AccuracyPercent {
 
   val perfect = fromPercent(100)
 
-  implicit val ordering = Ordering.by[AccuracyPercent, Double](_.value)
+  implicit val ordering: scala.math.Ordering[lila.analyse.AccuracyPercent] = Ordering.by[AccuracyPercent, Double](_.value)
 
   /*
 from scipy.optimize import curve_fit

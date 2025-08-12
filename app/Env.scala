@@ -167,13 +167,13 @@ final class EnvBoot(
     ws: StandaloneWSClient
 ) {
 
-  implicit def scheduler   = system.scheduler
-  implicit def mode        = environment.mode
+  implicit def scheduler: akka.actor.Scheduler   = system.scheduler
+  implicit def mode: play.api.Mode        = environment.mode
   def appPath              = AppPath(environment.rootPath)
   val netConfig            = config.get[NetConfig]("net")
   def netDomain            = netConfig.domain
   def baseUrl              = netConfig.baseUrl
-  implicit def idGenerator = game.idGenerator
+  implicit def idGenerator: lila.game.IdGenerator = game.idGenerator
 
   // lazy load the Uptime object to fix a precise date
   lila.common.Uptime.startedAt.unit

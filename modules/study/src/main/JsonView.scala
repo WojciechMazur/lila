@@ -86,7 +86,7 @@ final class JsonView(
       .add("gamebook", c.isGamebook)
       .add("conceal", c.conceal)
 
-  implicit private[study] val memberRoleWrites = Writes[StudyMember.Role] { r =>
+  implicit private[study] val memberRoleWrites: play.api.libs.json.Writes[lila.study.StudyMember.Role] = Writes[StudyMember.Role] { r =>
     JsString(r.id)
   }
   implicit private[study] val memberWrites: Writes[StudyMember] = Writes[StudyMember] { m =>
@@ -97,7 +97,7 @@ final class JsonView(
     Json toJson m.members
   }
 
-  implicit private val studyWrites = OWrites[Study] { s =>
+  implicit private val studyWrites: play.api.libs.json.OWrites[lila.study.Study] = OWrites[Study] { s =>
     Json
       .obj(
         "id"                 -> s.id,
@@ -122,7 +122,7 @@ object JsonView {
 
   implicit val studyIdWrites: Writes[Study.Id]     = stringIsoWriter(Study.idIso)
   implicit val studyNameWrites: Writes[Study.Name] = stringIsoWriter(Study.nameIso)
-  implicit val studyIdNameWrites = OWrites[Study.IdName] { s =>
+  implicit val studyIdNameWrites: play.api.libs.json.OWrites[lila.study.Study.IdName] = OWrites[Study.IdName] { s =>
     Json.obj("id" -> s._id, "name" -> s.name)
   }
   implicit val chapterIdWrites: Writes[Chapter.Id]     = stringIsoWriter(Chapter.idIso)
@@ -146,7 +146,7 @@ object JsonView {
     case Study.From.Study(id) => Json.obj("study" -> id)
     case Study.From.Relay(id) => Json.obj("relay" -> id)
   }
-  implicit private[study] val userSelectionWriter = Writes[Settings.UserSelection] { v =>
+  implicit private[study] val userSelectionWriter: play.api.libs.json.Writes[lila.study.Settings.UserSelection] = Writes[Settings.UserSelection] { v =>
     JsString(v.key)
   }
   implicit private[study] val settingsWriter: Writes[Settings] = Json.writes[Settings]
@@ -164,22 +164,22 @@ object JsonView {
       }
       .fold[JsResult[Shape]](JsError(Nil))(JsSuccess(_))
   }
-  implicit private val plyWrites = Writes[Chapter.Ply] { p =>
+  implicit private val plyWrites: play.api.libs.json.Writes[lila.study.Chapter.Ply] = Writes[Chapter.Ply] { p =>
     JsNumber(p.value)
   }
 
-  implicit private val variantWrites = OWrites[chess.variant.Variant] { v =>
+  implicit private val variantWrites: play.api.libs.json.OWrites[chess.variant.Variant] = OWrites[chess.variant.Variant] { v =>
     Json.obj("key" -> v.key, "name" -> v.name)
   }
   implicit val pgnTagWrites: Writes[chess.format.pgn.Tag] = Writes[chess.format.pgn.Tag] { t =>
     Json.arr(t.name.toString, t.value)
   }
-  implicit val pgnTagsWrites = Writes[chess.format.pgn.Tags] { tags =>
+  implicit val pgnTagsWrites: play.api.libs.json.Writes[chess.format.pgn.Tags] = Writes[chess.format.pgn.Tags] { tags =>
     JsArray(tags.value map pgnTagWrites.writes)
   }
-  implicit private val chapterSetupWrites = Json.writes[Chapter.Setup]
+  implicit private val chapterSetupWrites: play.api.libs.json.OWrites[lila.study.Chapter.Setup] = Json.writes[Chapter.Setup]
 
-  implicit val chapterMetadataWrites = OWrites[Chapter.Metadata] { c =>
+  implicit val chapterMetadataWrites: play.api.libs.json.OWrites[lila.study.Chapter.Metadata] = OWrites[Chapter.Metadata] { c =>
     Json
       .obj("id" -> c._id, "name" -> c.name)
       .add("ongoing", c.looksOngoing)
@@ -192,7 +192,7 @@ object JsonView {
   }
   implicit private[study] val likingRefWrites: Writes[Study.Liking] = Json.writes[Study.Liking]
 
-  implicit val relayWrites = OWrites[Chapter.Relay] { r =>
+  implicit val relayWrites: play.api.libs.json.OWrites[lila.study.Chapter.Relay] = OWrites[Chapter.Relay] { r =>
     Json.obj(
       "path"                 -> r.path,
       "secondsSinceLastMove" -> r.secondsSinceLastMove

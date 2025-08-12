@@ -20,7 +20,7 @@ final class MongoCache[K, V: BSONHandler] private (
 
   private case class Entry(_id: String, v: V, e: DateTime)
 
-  implicit private val entryBSONHandler = Macros.handler[Entry]
+  implicit private val entryBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[MongoCache.this.Entry] = Macros.handler[Entry]
 
   private val cache = build { loader => k =>
     val dbKey = makeDbKey(k)

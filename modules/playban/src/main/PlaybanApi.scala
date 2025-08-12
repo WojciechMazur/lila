@@ -25,13 +25,13 @@ final class PlaybanApi(
 
   import lila.db.BSON.jodaDateTimeHandler
   import reactivemongo.api.bson.Macros
-  implicit private val OutcomeBSONHandler = tryHandler[Outcome](
+  implicit private val OutcomeBSONHandler: reactivemongo.api.bson.BSONHandler[lila.playban.Outcome] = tryHandler[Outcome](
     { case BSONInteger(v) => Outcome(v) toTry s"No such playban outcome: $v" },
     x => BSONInteger(x.id)
   )
-  implicit private val RageSitBSONHandler    = intIsoHandler(Iso.int[RageSit](RageSit.apply, _.counter))
-  implicit private val BanBSONHandler        = Macros.handler[TempBan]
-  implicit private val UserRecordBSONHandler = Macros.handler[UserRecord]
+  implicit private val RageSitBSONHandler: reactivemongo.api.bson.BSONHandler[lila.playban.RageSit]    = intIsoHandler(Iso.int[RageSit](RageSit.apply, _.counter))
+  implicit private val BanBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.playban.TempBan]        = Macros.handler[TempBan]
+  implicit private val UserRecordBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.playban.UserRecord] = Macros.handler[UserRecord]
 
   private case class Blame(player: Player, outcome: Outcome)
 

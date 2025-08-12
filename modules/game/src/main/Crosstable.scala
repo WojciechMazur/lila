@@ -137,7 +137,7 @@ object Crosstable {
       )
   }
 
-  implicit private[game] val MatchupBSONReader = new BSONDocumentReader[Matchup] {
+  implicit private[game] val MatchupBSONReader: reactivemongo.api.bson.BSONDocumentReader[lila.game.Crosstable.Matchup] = new BSONDocumentReader[Matchup] {
     import BSONFields._
     def readDocument(doc: Bdoc) = {
       val r = new BSON.Reader(doc)

@@ -237,7 +237,7 @@ object User {
     def tvPeriod         = new Period(tv * 1000L)
     def nonEmptyTvPeriod = (tv > 0) option tvPeriod
   }
-  implicit def playTimeHandler = reactivemongo.api.bson.Macros.handler[PlayTime]
+  implicit def playTimeHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.User.PlayTime] = reactivemongo.api.bson.Macros.handler[PlayTime]
 
   // what existing usernames are like
   val historicalUsernameRegex = "(?i)[a-z0-9][a-z0-9_-]{0,28}[a-z0-9]".r
@@ -297,18 +297,18 @@ object User {
   import lila.db.BSON
   import lila.db.dsl._
 
-  implicit private def planHandler = Plan.planBSONHandler
+  implicit private def planHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.Plan] = Plan.planBSONHandler
 
-  implicit val userBSONHandler = new BSON[User] {
+  implicit val userBSONHandler: lila.db.BSON[lila.user.User] = new BSON[User] {
 
     import BSONFields._
     import reactivemongo.api.bson.BSONDocument
     import UserMarks.marksBsonHandler
     import Title.titleBsonHandler
-    implicit private def countHandler      = Count.countBSONHandler
-    implicit private def profileHandler    = Profile.profileBSONHandler
-    implicit private def perfsHandler      = Perfs.perfsBSONHandler
-    implicit private def totpSecretHandler = TotpSecret.totpSecretBSONHandler
+    implicit private def countHandler: lila.db.BSON[lila.user.Count]      = Count.countBSONHandler
+    implicit private def profileHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.Profile]    = Profile.profileBSONHandler
+    implicit private def perfsHandler: lila.db.BSON[lila.user.Perfs]     = Perfs.perfsBSONHandler
+    implicit private def totpSecretHandler: reactivemongo.api.bson.BSONHandler[lila.user.TotpSecret] = TotpSecret.totpSecretBSONHandler
 
     def reads(r: BSON.Reader): User = {
       val userTitle = r.getO[Title](title)
@@ -358,8 +358,8 @@ object User {
       )
   }
 
-  implicit val speakerHandler = reactivemongo.api.bson.Macros.handler[Speaker]
-  implicit val contactHandler = reactivemongo.api.bson.Macros.handler[Contact]
+  implicit val speakerHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.User.Speaker] = reactivemongo.api.bson.Macros.handler[Speaker]
+  implicit val contactHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.user.User.Contact] = reactivemongo.api.bson.Macros.handler[Contact]
 
   private val firstRow: List[PerfType] =
     List(PerfType.Bullet, PerfType.Blitz, PerfType.Rapid, PerfType.Classical)

@@ -9,7 +9,7 @@ object BSONHandlers {
 
   import IrwinReport._
 
-  implicit private val MoveReportBSONHandler = new BSON[MoveReport] {
+  implicit private val MoveReportBSONHandler: lila.db.BSON[lila.irwin.IrwinReport.MoveReport] = new BSON[MoveReport] {
 
     private val activation = "a"
     private val rank       = "r"
@@ -36,13 +36,13 @@ object BSONHandlers {
       )
   }
 
-  implicit private val GameReportBSONHandler = Macros.handler[GameReport]
+  implicit private val GameReportBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.irwin.IrwinReport.GameReport] = Macros.handler[GameReport]
   // private implicit val PvBSONHandler = nullableHandler[Int, BSONInteger]
   // private implicit val ReporterIdBSONHandler = stringIsoHandler[ReporterId](ReporterId.reporterIdIso)
-  implicit val ReportBSONHandler = Macros.handler[IrwinReport]
+  implicit val ReportBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.irwin.IrwinReport] = Macros.handler[IrwinReport]
 
   import KaladinUser.{ Pred, Requester, Response }
-  implicit private val KaladinRequesterBSONHandler = quickHandler[Requester](
+  implicit private val KaladinRequesterBSONHandler: reactivemongo.api.bson.BSONHandler[lila.irwin.KaladinUser.Requester] = quickHandler[Requester](
     {
       case BSONString("TournamentLeader") => Requester.TournamentLeader
       case BSONString("TopOnline")        => Requester.TopOnline
@@ -54,7 +54,7 @@ object BSONHandlers {
       case other                => BSONString(other.name)
     }
   )
-  implicit val KaladinPredBSONHandler     = Macros.handler[Pred]
-  implicit val KaladinResponseBSONHandler = Macros.handler[Response]
-  implicit val KaladinUserBSONHandler     = Macros.handler[KaladinUser]
+  implicit val KaladinPredBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.irwin.KaladinUser.Pred]     = Macros.handler[Pred]
+  implicit val KaladinResponseBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.irwin.KaladinUser.Response] = Macros.handler[Response]
+  implicit val KaladinUserBSONHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.irwin.KaladinUser]     = Macros.handler[KaladinUser]
 }

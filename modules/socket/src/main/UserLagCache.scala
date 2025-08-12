@@ -2,11 +2,12 @@ package lila.socket
 
 import chess.Centis
 import com.github.blemale.scaffeine.Cache
+import lila.memo.CacheApi
 import scala.concurrent.duration._
 
 object UserLagCache {
 
-  private val cache: Cache[String, Centis] = lila.memo.CacheApi.scaffeineNoScheduler
+  private val cache: Cache[String, Centis] = CacheApi.scaffeineNoScheduler
     .expireAfterWrite(15 minutes)
     .build[String, Centis]()
 

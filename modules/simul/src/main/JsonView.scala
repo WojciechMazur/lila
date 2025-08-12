@@ -14,7 +14,7 @@ final class JsonView(
     isOnline: lila.socket.IsOnline
 )(implicit ec: scala.concurrent.ExecutionContext) {
 
-  implicit private val simulTeamWriter = Json.writes[SimulTeam]
+  implicit private val simulTeamWriter: play.api.libs.json.OWrites[lila.simul.SimulTeam] = Json.writes[SimulTeam]
 
   private def fetchGames(simul: Simul) =
     if (simul.isFinished) gameRepo gamesFromSecondary simul.gameIds

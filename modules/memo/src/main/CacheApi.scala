@@ -89,9 +89,9 @@ object CacheApi {
 
   def scaffeineNoScheduler: Builder = Scaffeine()
 
-  implicit def extendedAsync[K, V](cache: AsyncCache[K, V])     = new ExtendedAsync[K, V](cache)
-  implicit def extendedAsyncUnit[V](cache: AsyncCache[Unit, V]) = new ExtendedAsyncUnit[V](cache)
-  implicit def extendedAsyncLoadingUnit[V](cache: AsyncLoadingCache[Unit, V]) =
+  implicit def extendedAsync[K, V](cache: AsyncCache[K, V]): lila.memo.ExtendedAsync[K,V]     = new ExtendedAsync[K, V](cache)
+  implicit def extendedAsyncUnit[V](cache: AsyncCache[Unit, V]): lila.memo.ExtendedAsyncUnit[V] = new ExtendedAsyncUnit[V](cache)
+  implicit def extendedAsyncLoadingUnit[V](cache: AsyncLoadingCache[Unit, V]): lila.memo.ExtendedAsyncLoadingUnit[V] =
     new ExtendedAsyncLoadingUnit[V](cache)
 
   private[memo] def startMonitor(

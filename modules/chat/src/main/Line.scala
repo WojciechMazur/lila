@@ -55,12 +55,12 @@ object Line {
 
   private val invalidLine = UserLine("", None, false, "[invalid character]", troll = false, deleted = true)
 
-  implicit private[chat] val userLineBSONHandler = BSONStringHandler.as[UserLine](
+  implicit private[chat] val userLineBSONHandler: reactivemongo.api.bson.BSONHandler[lila.chat.UserLine] = BSONStringHandler.as[UserLine](
     v => strToUserLine(v) getOrElse invalidLine,
     userLineToStr
   )
 
-  implicit private[chat] val lineBSONHandler = BSONStringHandler.as[Line](
+  implicit private[chat] val lineBSONHandler: reactivemongo.api.bson.BSONHandler[lila.chat.Line] = BSONStringHandler.as[Line](
     v => strToLine(v) getOrElse invalidLine,
     lineToStr
   )

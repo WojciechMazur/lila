@@ -26,23 +26,23 @@ object BSONHandlers {
 
   import lila.db.ByteArray.ByteArrayBSONHandler
 
-  implicit private[game] val checkCountWriter = new BSONWriter[CheckCount] {
+  implicit private[game] val checkCountWriter: reactivemongo.api.bson.BSONWriter[chess.CheckCount]{def writeTry(cc: chess.CheckCount): scala.util.Success[reactivemongo.api.bson.BSONArray]} = new BSONWriter[CheckCount] {
     def writeTry(cc: CheckCount) = Success(BSONArray(cc.white, cc.black))
   }
 
-  implicit val StatusBSONHandler = tryHandler[Status](
+  implicit val StatusBSONHandler: reactivemongo.api.bson.BSONHandler[chess.Status] = tryHandler[Status](
     { case BSONInteger(v) => Status(v) toTry s"No such status: $v" },
     x => BSONInteger(x.id)
   )
 
-  implicit private[game] val unmovedRooksHandler = tryHandler[UnmovedRooks](
+  implicit private[game] val unmovedRooksHandler: reactivemongo.api.bson.BSONHandler[chess.UnmovedRooks] = tryHandler[UnmovedRooks](
     { case bin: BSONBinary => ByteArrayBSONHandler.readTry(bin) map BinaryFormat.unmovedRooks.read },
     x => ByteArrayBSONHandler.writeTry(BinaryFormat.unmovedRooks write x).get
   )
 
-  implicit val RulesHandler = valueMapHandler(GameRule.byKey)(_.key)
+  implicit val RulesHandler: reactivemongo.api.bson.BSONHandler[lila.game.GameRule] = valueMapHandler(GameRule.byKey)(_.key)
 
-  implicit private[game] val crazyhouseDataBSONHandler = new BSON[Crazyhouse.Data] {
+  implicit private[game] val crazyhouseDataBSONHandler: lila.db.BSON[chess.variant.Crazyhouse.Data] = new BSON[Crazyhouse.Data] {
 
     import Crazyhouse._
 
@@ -70,7 +70,7 @@ object BSONHandlers {
       )
   }
 
-  implicit private[game] val gameDrawOffersHandler = tryHandler[GameDrawOffers](
+  implicit private[game] val gameDrawOffersHandler: reactivemongo.api.bson.BSONHandler[lila.game.GameDrawOffers] = tryHandler[GameDrawOffers](
     { case arr: BSONArray =>
       Success(arr.values.foldLeft(GameDrawOffers.empty) {
         case (offers, BSONInteger(p)) =>

@@ -10,8 +10,8 @@ import lila.rating.{ Perf, PerfType }
 final class JsonView(isOnline: lila.socket.IsOnline) {
 
   import JsonView._
-  implicit private val profileWrites  = Json.writes[Profile]
-  implicit private val playTimeWrites = Json.writes[PlayTime]
+  implicit private val profileWrites: play.api.libs.json.OWrites[lila.user.Profile]  = Json.writes[Profile]
+  implicit private val playTimeWrites: play.api.libs.json.OWrites[lila.user.User.PlayTime] = Json.writes[PlayTime]
 
   def full(
       u: User,
@@ -62,11 +62,11 @@ object JsonView {
 
   import Title.titleJsonWrites
 
-  implicit val nameWrites = Writes[User] { u =>
+  implicit val nameWrites: play.api.libs.json.Writes[lila.user.User] = Writes[User] { u =>
     JsString(u.username)
   }
 
-  implicit val lightPerfWrites = OWrites[LightPerf] { l =>
+  implicit val lightPerfWrites: play.api.libs.json.OWrites[lila.user.User.LightPerf] = OWrites[LightPerf] { l =>
     Json
       .obj(
         "id"       -> l.user.id,
@@ -79,7 +79,7 @@ object JsonView {
       .add("patron" -> l.user.isPatron)
   }
 
-  implicit val modWrites = OWrites[User] { u =>
+  implicit val modWrites: play.api.libs.json.OWrites[lila.user.User] = OWrites[User] { u =>
     Json
       .obj(
         "id"       -> u.id,

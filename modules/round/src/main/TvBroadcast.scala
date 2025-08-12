@@ -24,7 +24,7 @@ final private class TvBroadcast(
 
   Bus.subscribe(self, "changeFeaturedGame")
 
-  implicit def system = context.dispatcher
+  implicit def system: scala.concurrent.ExecutionContextExecutor = context.dispatcher
 
   override def postStop() = {
     super.postStop()

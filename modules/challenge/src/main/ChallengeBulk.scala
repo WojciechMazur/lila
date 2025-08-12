@@ -33,12 +33,12 @@ final class ChallengeBulkApi(
 ) {
 
   import lila.game.BSONHandlers.RulesHandler
-  implicit private val gameHandler        = Macros.handler[ScheduledGame]
-  implicit private val variantHandler     = variantByKeyHandler
-  implicit private val clockHandler       = clockConfigHandler
-  implicit private val clockOrDaysHandler = eitherHandler[chess.Clock.Config, Days]
-  implicit private val messageHandler     = stringAnyValHandler[Template](_.value, Template.apply)
-  implicit private val bulkHandler        = Macros.handler[ScheduledBulk]
+  implicit private val gameHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.setup.SetupBulk.ScheduledGame]        = Macros.handler[ScheduledGame]
+  implicit private val variantHandler: reactivemongo.api.bson.BSONHandler[chess.variant.Variant]     = variantByKeyHandler
+  implicit private val clockHandler: reactivemongo.api.bson.BSONHandler[chess.Clock.Config]       = clockConfigHandler
+  implicit private val clockOrDaysHandler: reactivemongo.api.bson.BSONHandler[Either[chess.Clock.Config,lila.common.Days]] = eitherHandler[chess.Clock.Config, Days]
+  implicit private val messageHandler: reactivemongo.api.bson.BSONHandler[lila.common.Template]     = stringAnyValHandler[Template](_.value, Template.apply)
+  implicit private val bulkHandler: reactivemongo.api.bson.BSONDocumentHandler[lila.setup.SetupBulk.ScheduledBulk]        = Macros.handler[ScheduledBulk]
 
   private val coll = colls.bulk
 

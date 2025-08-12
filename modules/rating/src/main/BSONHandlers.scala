@@ -5,16 +5,16 @@ import lila.common.Iso
 
 object BSONHandlers {
 
-  implicit val perfTypeIdIso = Iso.int[PerfType](
+  implicit val perfTypeIdIso: lila.common.Iso.IntIso[lila.rating.PerfType] = Iso.int[PerfType](
     from = id => PerfType.byId get id err s"Invalid perf type id $id",
     to = pt => pt.id
   )
 
-  implicit val perfTypeKeyIso = Iso.string[PerfType](
+  implicit val perfTypeKeyIso: lila.common.Iso.StringIso[lila.rating.PerfType] = Iso.string[PerfType](
     from = key => PerfType(key) err s"Invalid perf type key $key",
     to = pt => pt.key
   )
 
-  implicit val perfTypeIdHandler  = intIsoHandler(perfTypeIdIso)
-  implicit val perfTypeKeyHandler = stringIsoHandler(perfTypeKeyIso)
+  implicit val perfTypeIdHandler: reactivemongo.api.bson.BSONHandler[lila.rating.PerfType]  = intIsoHandler(perfTypeIdIso)
+  implicit val perfTypeKeyHandler: reactivemongo.api.bson.BSONHandler[lila.rating.PerfType] = stringIsoHandler(perfTypeKeyIso)
 }

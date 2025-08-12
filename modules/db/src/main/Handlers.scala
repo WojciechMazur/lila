@@ -15,7 +15,7 @@ import lila.common.{ Days, EmailAddress, IpAddress, Iso, NormalizedEmailAddress 
 
 trait Handlers {
 
-  implicit val jodaDateTimeHandler = quickHandler[DateTime](
+  implicit val jodaDateTimeHandler: reactivemongo.api.bson.BSONHandler[org.joda.time.DateTime] = quickHandler[DateTime](
     { case v: BSONDateTime => new DateTime(v.value) },
     v => BSONDateTime(v.getMillis)
   )
@@ -117,7 +117,7 @@ trait Handlers {
       _.map { case (k, v) => keyIso.to(k) -> v }
     )
 
-  implicit def bsonArrayToNonEmptyListHandler[T](implicit handler: BSONHandler[T]) = {
+  implicit def bsonArrayToNonEmptyListHandler[T](implicit handler: BSONHandler[T]): reactivemongo.api.bson.BSONHandler[cats.data.NonEmptyList[T]] = {
     def listWriter = collectionWriter[T, List[T]]
     def listReader = collectionReader[List, T]
     tryHandler[NonEmptyList[T]](
@@ -134,14 +134,14 @@ trait Handlers {
     def writeTry(n: BSONNull.type) = Success(BSONNull)
   }
 
-  implicit val ipAddressHandler = isoHandler[IpAddress, String](ipAddressIso)
+  implicit val ipAddressHandler: reactivemongo.api.bson.BSONHandler[lila.common.IpAddress] = isoHandler[IpAddress, String](ipAddressIso)
 
-  implicit val emailAddressHandler = isoHandler[EmailAddress, String](emailAddressIso)
+  implicit val emailAddressHandler: reactivemongo.api.bson.BSONHandler[lila.common.EmailAddress] = isoHandler[EmailAddress, String](emailAddressIso)
 
-  implicit val normalizedEmailAddressHandler =
+  implicit val normalizedEmailAddressHandler: reactivemongo.api.bson.BSONHandler[lila.common.NormalizedEmailAddress] =
     isoHandler[NormalizedEmailAddress, String](normalizedEmailAddressIso)
 
-  implicit val colorBoolHandler = BSONBooleanHandler.as[chess.Color](chess.Color.fromWhite, _.white)
+  implicit val colorBoolHandler: reactivemongo.api.bson.BSONHandler[chess.Color] = BSONBooleanHandler.as[chess.Color](chess.Color.fromWhite, _.white)
   implicit val centisIntHandler: BSONHandler[chess.Centis] = intIsoHandler(Iso.centisIso)
 
   implicit val FENHandler: BSONHandler[FEN] = stringAnyValHandler[FEN](_.value, FEN.apply)
@@ -150,21 +150,21 @@ trait Handlers {
   implicit val OpeningKeyBSONHandler: BSONHandler[SimpleOpening.Key] = stringIsoHandler(
     SimpleOpening.keyIso
   )
-  implicit val SimpleOpeningHandler = tryHandler[SimpleOpening](
+  implicit val SimpleOpeningHandler: reactivemongo.api.bson.BSONHandler[lila.common.SimpleOpening] = tryHandler[SimpleOpening](
     { case BSONString(key) => SimpleOpening find key toTry s"No such opening: $key" },
     o => BSONString(o.key.value)
   )
-  implicit val LilaOpeningFamilyHandler = tryHandler[LilaOpeningFamily](
+  implicit val LilaOpeningFamilyHandler: reactivemongo.api.bson.BSONHandler[lila.common.LilaOpeningFamily] = tryHandler[LilaOpeningFamily](
     { case BSONString(key) => LilaOpeningFamily find key toTry s"No such opening family: $key" },
     o => BSONString(o.key.value)
   )
 
-  implicit val modeHandler = BSONBooleanHandler.as[chess.Mode](chess.Mode.apply, _.rated)
+  implicit val modeHandler: reactivemongo.api.bson.BSONHandler[chess.Mode] = BSONBooleanHandler.as[chess.Mode](chess.Mode.apply, _.rated)
 
-  implicit val daysHandler     = isoHandler(Iso.daysIso)
-  implicit val markdownHandler = isoHandler(Iso.markdownIso)
+  implicit val daysHandler: reactivemongo.api.bson.BSONHandler[lila.common.Days]     = isoHandler(Iso.daysIso)
+  implicit val markdownHandler: reactivemongo.api.bson.BSONHandler[lila.common.Markdown] = isoHandler(Iso.markdownIso)
 
-  implicit def tuple2BSONHandler[T: BSONHandler] = tryHandler[(T, T)](
+  implicit def tuple2BSONHandler[T: BSONHandler]: reactivemongo.api.bson.BSONHandler[(T, T)] = tryHandler[(T, T)](
     { case arr: BSONArray => for { a <- arr.getAsTry[T](0); b <- arr.getAsTry[T](1) } yield (a, b) },
     { case (a, b) => BSONArray(a, b) }
   )
