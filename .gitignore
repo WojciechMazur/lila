@@ -56,3 +56,4 @@ RUNNING_PID
 
 # Docker-compose
 /docker-compose.yml
+bazel-*
