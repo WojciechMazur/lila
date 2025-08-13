@@ -7,7 +7,7 @@ import RawHtml._
 
 class RawHtmlTest extends Specification {
 
-  implicit def netDomain = lila.common.config.NetDomain("lichess.org")
+  implicit def netDomain: lila.common.config.NetDomain = lila.common.config.NetDomain("lichess.org")
 
   val htmlTags = "<[^>]++>".r
   def copyLinkConsistency(text: String) = {

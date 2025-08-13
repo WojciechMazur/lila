@@ -19,7 +19,7 @@ class MySpec()
     TestKit.shutdownActorSystem(system)
   }
 
-  implicit def ec = system.dispatcher
+  implicit def ec: scala.concurrent.ExecutionContextExecutor = system.dispatcher
 
   "syncache" must {
 
