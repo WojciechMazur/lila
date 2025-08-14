@@ -1,0 +1,38 @@
+load("@rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "db",
+    srcs = [
+        "src/main/AsyncColl.scala",
+        "src/main/BSON.scala",
+        "src/main/ByteArray.scala",
+        "src/main/CollExt.scala",
+        "src/main/CursorExt.scala",
+        "src/main/Db.scala",
+        "src/main/Env.scala",
+        "src/main/Handlers.scala",
+        "src/main/PaginatorAdapter.scala",
+        "src/main/QueryBuilderExt.scala",
+        "src/main/SingleFutureCache.scala",
+        "src/main/Util.scala",
+        "src/main/dsl.scala",
+        "src/main/model.scala",
+        "src/main/package.scala",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//modules/common",
+        "@maven//:com_softwaremill_common_tagging_2_13",
+        "@maven//:com_softwaremill_macwire_macros_2_13",
+        "@maven//:com_softwaremill_macwire_util_2_13",
+        "@maven//:com_typesafe_akka_akka_actor_2_13",
+        "@maven//:com_typesafe_config",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:joda_time_joda_time",
+        "@maven//:org_lichess_scalachess_2_13",
+        "@maven//:org_reactivemongo_reactivemongo_2_13",
+        "@maven//:org_reactivemongo_reactivemongo_bson_api_2_13",
+        "@maven//:org_typelevel_alleycats_core_2_13",
+        "@maven//:org_typelevel_cats_core_2_13",
+    ],
+)

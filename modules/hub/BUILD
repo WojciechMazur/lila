@@ -1,0 +1,37 @@
+load("@rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "hub",
+    srcs = [
+        "src/main/AskPipeline.scala",
+        "src/main/AsyncActor.scala",
+        "src/main/AsyncActorConcMap.scala",
+        "src/main/AsyncActorSequencer.scala",
+        "src/main/BoundedAsyncActor.scala",
+        "src/main/CaptchedForm.scala",
+        "src/main/EarlyMultiThrottler.scala",
+        "src/main/Env.scala",
+        "src/main/LateMultiThrottler.scala",
+        "src/main/SyncActor.scala",
+        "src/main/SyncActorMap.scala",
+        "src/main/Types.scala",
+        "src/main/actorApi.scala",
+        "src/main/package.scala",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//modules/common",
+        "@maven//:com_github_ben_manes_caffeine_caffeine",
+        "@maven//:com_github_blemale_scaffeine_2_13",
+        "@maven//:com_softwaremill_macwire_macros_2_13",
+        "@maven//:com_softwaremill_macwire_util_2_13",
+        "@maven//:com_typesafe_akka_akka_actor_2_13",
+        "@maven//:com_typesafe_config",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_joda_forms_2_13",
+        "@maven//:com_typesafe_play_play_json_joda_2_13",
+        "@maven//:joda_time_joda_time",
+        "@maven//:org_lichess_scalachess_2_13",
+        "@maven//:org_typelevel_alleycats_core_2_13",
+    ],
+)

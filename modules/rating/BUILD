@@ -1,0 +1,35 @@
+load("@rules_scala//scala:scala.bzl", "scala_library")
+
+scala_library(
+    name = "rating",
+    srcs = [
+        "src/main/BSONHandlers.scala",
+        "src/main/Env.scala",
+        "src/main/Glicko.scala",
+        "src/main/Perf.scala",
+        "src/main/PerfType.scala",
+        "src/main/RatingFactor.scala",
+        "src/main/RatingRange.scala",
+        "src/main/RatingRegulator.scala",
+        "src/main/java/glicko2/GameResult.java",
+        "src/main/java/glicko2/Rating.java",
+        "src/main/java/glicko2/RatingCalculator.java",
+        "src/main/java/glicko2/RatingPeriodResults.scala",
+        "src/main/java/glicko2/Result.scala",
+        "src/main/package.scala",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//modules/common",
+        "//modules/db",
+        "//modules/i18n",
+        "//modules/memo",
+        "@maven//:com_softwaremill_macwire_macros_2_13",
+        "@maven//:com_softwaremill_macwire_util_2_13",
+        "@maven//:com_typesafe_play_play_2_13",
+        "@maven//:com_typesafe_play_play_joda_forms_2_13",
+        "@maven//:joda_time_joda_time",
+        "@maven//:org_lichess_scalachess_2_13",
+        "@maven//:org_reactivemongo_reactivemongo_bson_api_2_13",
+    ],
+)
